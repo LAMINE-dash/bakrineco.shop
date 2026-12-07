@@ -2,61 +2,367 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://wamrraarelxsmiksoqhe.supabase.co; connect-src 'self' https://wamrraarelxsmiksoqhe.supabase.co;">
-  <title>Conditions Générales de Vente — Bakrine & Co</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bakrine &amp; Co — Costumes sur-mesure à Dakar</title>
+  <meta name="description" content="Bakrine &amp; Co, marque de costumes sur-mesure à Dakar. Col mao, broderies, costumes rayés — faits main par nos artisans.">
+  <meta name="google-site-verification" content="87vd57Elcgj8qD2NmIbdLxEfiZO6A6Dav9CeLkWjGws" />
+  <link rel="canonical" href="https://bakrineco.shop/">
   <link rel="icon" type="image/png" href="assets/icons/favicon.png">
-  
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <style>
+    /* ---- Sections spécifiques accueil ---- */
+    .section { padding: 96px 0; }
+    .section .wrap { max-width: var(--maxw); margin: auto; padding: 0 24px; }
+
+    .section-head { text-align: center; margin-bottom: 56px; }
+    .section-head small { display: block; letter-spacing: .3em; text-transform: uppercase; color: var(--acc); font-size: .75rem; margin-bottom: 12px; }
+    .section-head h2 { font-family: var(--font-serif); font-size: clamp(1.8rem, 3.6vw, 2.8rem); font-weight: 400; line-height: 1.15; }
+    .section-head h2 em { font-style: italic; color: var(--acc); }
+
+    /* Collections */
+    .collections-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    @media (max-width: 900px) { .collections-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .collections-grid { grid-template-columns: 1fr; } }
+    .collection-card { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--grey); text-decoration: none; display: block; }
+    .collection-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+    .collection-card:hover img { transform: scale(1.06); }
+    .collection-card .overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.75), transparent 60%); }
+    .collection-card .txt { position: absolute; bottom: 20px; left: 20px; right: 20px; color: #fff; }
+    .collection-card .txt h3 { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 500; margin: 0 0 4px; }
+    .collection-card .txt small { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+
+    /* Avantages */
+    .benefits { background: var(--ink); color: #fff; padding: 64px 0; }
+    .benefits .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+    @media (max-width: 800px) { .benefits .grid { grid-template-columns: repeat(2, 1fr); } }
+    .benefit h3 { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 500; margin: 12px 0 4px; }
+    .benefit p { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.5); margin: 0; }
+    .benefit .ico { width: 48px; height: 48px; margin: 0 auto; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; }
+    .benefit .ico svg { width: 22px; height: 22px; stroke: #c9a24a; fill: none; stroke-width: 1.5; }
+
+    /* Nouveautés */
+    .new-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    @media (max-width: 900px) { .new-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .new-grid { grid-template-columns: 1fr; } }
+    .new-card { text-decoration: none; color: inherit; display: block; }
+    .new-card .img { aspect-ratio: 3/4; overflow: hidden; background: var(--grey); position: relative; }
+    .new-card .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .new-card:hover .img img { transform: scale(1.04); }
+    .new-card .price { position: absolute; bottom: 10px; right: 10px; background: rgba(255,255,255,.92); padding: 4px 8px; font-size: .72rem; font-weight: 500; letter-spacing: .05em; }
+    .new-card .meta { padding: 16px 4px 24px; text-align: center; }
+    .new-card .meta small { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--acc); }
+    .new-card .meta h3 { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 500; margin: 4px 0 0; }
+    .new-card:hover .meta h3 { color: var(--acc); }
+
+    /* Qui sommes-nous */
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    @media (max-width: 900px) { .about { grid-template-columns: 1fr; gap: 32px; } }
+    .about .img { aspect-ratio: 4/5; overflow: hidden; background: var(--grey); }
+    .about .img img { width: 100%; height: 100%; object-fit: cover; }
+    .about .txt h2 { font-family: var(--font-serif); font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 400; margin: 16px 0 20px; line-height: 1.15; }
+    .about .txt h2 em { font-style: italic; color: var(--acc); }
+    .about .txt p { color: var(--mut); font-size: 1.05rem; line-height: 1.8; margin-bottom: 16px; }
+
+    /* Expertise */
+    .expertise { background: var(--grey); }
+    .expertise .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    @media (max-width: 800px) { .expertise .grid { grid-template-columns: 1fr; } }
+    .expertise .card { background: #fff; padding: 32px; border: 1px solid var(--line); }
+    .expertise .card h3 { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 500; margin-bottom: 10px; }
+    .expertise .card p { color: var(--mut); font-size: .95rem; line-height: 1.7; margin: 0; }
+
+    /* Offres */
+    .offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    @media (max-width: 900px) { .offers { grid-template-columns: 1fr; } }
+    .offer { background: #fff; padding: 40px 32px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+    .offer.main { border: 2px solid var(--ink); }
+    .offer h3 { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 500; margin: 0; }
+    .offer p { flex: 1; color: var(--mut); font-size: .95rem; line-height: 1.7; margin: 0; }
+    .offer .price { font-weight: 600; font-size: 1.3rem; padding-top: 12px; border-top: 1px solid var(--line); }
+
+    /* Contact CTA */
+    .contact-cta { background: var(--ink); color: #fff; padding: 96px 24px; text-align: center; }
+    .contact-cta h2 { font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin-bottom: 16px; }
+    .contact-cta h2 em { font-style: italic; color: #c9a24a; }
+    .contact-cta p { color: rgba(255,255,255,.7); margin-bottom: 32px; }
+    .contact-cta .btn { background: #c9a24a; border-color: #c9a24a; color: var(--ink); }
+    .contact-cta .btn:hover { background: #fff; border-color: #fff; }
+
+    /* Reveal au scroll */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+  </style>
 </head>
-<body class="bg-cream text-ink font-sans">
+<body>
 
-  <div id="header"></div>
-
-  <main class="max-w-3xl mx-auto px-6 py-20">
-    <h1 class="font-serif text-4xl text-forest mb-8">Conditions Générales de Vente</h1>
-    
-    <div class="space-y-6 text-ink/70">
-      <section>
-        <h2 class="font-serif text-xl text-forest mb-2">1. Objet</h2>
-        <p>Les présentes Conditions Générales de Vente régissent les relations contractuelles entre Bakrine & Co et ses clients. Toute commande implique l'acceptation sans réserve des présentes conditions.</p>
-      </section>
-
-      <section>
-        <h2 class="font-serif text-xl text-forest mb-2">2. Produits</h2>
-        <p>Les produits proposés sont des tenues africaines et des costumes haut de gamme. Les photographies sont les plus fidèles possibles mais ne peuvent garantir une similitude parfaite avec le produit, notamment en raison des réglages d'écran.</p>
-      </section>
-
-      <section>
-        <h2 class="font-serif text-xl text-forest mb-2">3. Commandes et Paiement</h2>
-        <p>Les commandes sont passées via le site et finalisées sur WhatsApp pour convenir du mode de paiement (Mobile Money, virement bancaire, espèces). La commande est validée après confirmation écrite et réception du paiement.</p>
-      </section>
-
-      <section>
-        <h2 class="font-serif text-xl text-forest mb-2">4. Livraison</h2>
-        <p>La livraison est offerte dans le monde entier. Les délais varient selon la destination et sont communiqués lors de la confirmation de commande sur WhatsApp.</p>
-      </section>
-
-      <section>
-        <h2 class="font-serif text-xl text-forest mb-2">5. Retours et Échanges</h2>
-        <p>Les retours sont acceptés dans un délai de 7 jours après réception, à condition que le produit soit dans son état d'origine (non porté, non lavé, étiquettes intactes). Les frais de retour sont à la charge du client.</p>
-      </section>
-
-      <section>
-        <h2 class="font-serif text-xl text-forest mb-2">6. Litiges</h2>
-        <p>En cas de litige, une solution amiable sera recherchée en priorité. À défaut, les tribunaux de Dakar (Sénégal) seront seuls compétents.</p>
-      </section>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html">Bakrine &amp; Co</a>
+    <nav aria-label="Navigation principale">
+      <a href="boutique.html">Boutique</a>
+      <a href="a-propos.html">Qui sommes-nous</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="actions">
+      <a class="cart-link" href="panier.html" aria-label="Voir le panier">
+        Panier <span class="cart-count" id="cartCount">0</span>
+      </a>
     </div>
-  </main>
+  </div>
+</header>
 
-  <div id="footer"></div>
+<main>
 
-  <script type="module">
-    import { renderHeader, renderFooter } from './assets/js/layout.js'
-    renderHeader()
-    renderFooter()
-  </script>
+  <!-- HERO CARROUSEL -->
+  <div class="hero" id="accueil" aria-roledescription="carrousel" aria-label="Costumes sur-mesure">
+    <div class="slide on" style="--slide-bg:#3f6a96; --slide-fg:#fff">
+      <div class="in">
+        <div>
+          <small>Costume brodé</small>
+          <h1>Un col mao, une broderie à l'épaule</h1>
+          <a class="btn" href="boutique.html">Voir la collection</a>
+        </div>
+        <div class="tilt">
+          <img src="https://wamrraarelxsmiksoqhe.supabase.co/storage/v1/object/public/products/costume-mandarin/WhatsApp%20Image%202026-09-22%20at%2019.40.45%20(1).jpeg" alt="Costume bordeaux à col mao, broderie sur l'épaule">
+        </div>
+      </div>
+    </div>
+    <div class="slide" style="--slide-bg:#ddd3c3; --slide-fg:#111">
+      <div class="in">
+        <div>
+          <small>Costume rayé</small>
+          <h1>Le costume rayé, pensé pour le bureau</h1>
+          <a class="btn" href="boutique.html">Voir la collection</a>
+        </div>
+        <div class="tilt">
+          <img src="https://wamrraarelxsmiksoqhe.supabase.co/storage/v1/object/public/products/costume-mandarin/WhatsApp%20Image%202026-09-22%20at%2021.49.16%20(1).jpeg" alt="Costume rayé pour le bureau">
+        </div>
+      </div>
+    </div>
+    <button class="arr l" type="button" aria-label="Slide précédent" data-slide="-1">‹</button>
+    <button class="arr r" type="button" aria-label="Slide suivant" data-slide="1">›</button>
+  </div>
+
+  <!-- COLLECTIONS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <small>Collections</small>
+        <h2>Explorez nos <em>univers</em></h2>
+      </div>
+      <div id="collections-grid" class="collections-grid"></div>
+    </div>
+  </section>
+
+  <!-- AVANTAGES -->
+  <section class="benefits">
+    <div class="wrap">
+      <div class="grid">
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h13v10H3z"/><path d="M16 10h4l1 4v3h-5"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+          <h3>Livraison mondiale</h3>
+          <p>50+ pays desservis</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Paiement sécurisé</h3>
+          <p>Via WhatsApp</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></div>
+          <h3>Fait main</h3>
+          <p>Pièces uniques</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2 4 4 0 017 2c0 5.5-7 10-7 10z"/></svg></div>
+          <h3>Éthique</h3>
+          <p>Artisans valorisés</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOUVEAUTÉS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <small>Nouveautés</small>
+        <h2>Dernières <em>créations</em></h2>
+      </div>
+      <div id="products-grid" class="new-grid"></div>
+      <p style="text-align:center; margin-top:40px;">
+        <a class="btn ghost" href="boutique.html">Voir toute la boutique</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- QUI SOMMES-NOUS -->
+  <section class="section" style="background:var(--grey);">
+    <div class="wrap">
+      <div class="about">
+        <div class="img">
+          <img src="https://wamrraarelxsmiksoqhe.supabase.co/storage/v1/object/public/products/costume-mandarin/WhatsApp%20Image%202026-09-22%20at%2019.41.36.jpeg" alt="Atelier Bakrine &amp; Co">
+        </div>
+        <div class="txt">
+          <small style="letter-spacing:.3em;text-transform:uppercase;color:var(--acc);font-size:.75rem;">Qui sommes-nous</small>
+          <h2>Un voyage entre <em>tradition</em> et <em>modernité</em></h2>
+          <p>Tout a commencé par une passion : celle des tissus vibrants, des motifs porteurs de sens, et du savoir-faire transmis de génération en génération.</p>
+          <p>Bakrine &amp; Co est née à Dakar, de l'envie de proposer des costumes et des tenues africaines qui se portent au quotidien, sans renier leur héritage.</p>
+          <a class="btn ghost" href="a-propos.html" style="margin-top:8px;">Notre histoire</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section class="section expertise">
+    <div class="wrap">
+      <div class="section-head">
+        <small>Expertise</small>
+        <h2>L'exigence du <em>travail bien fait</em></h2>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Broderie main</h3>
+          <p>Chaque motif est brodé à la main par nos artisans, selon des techniques transmises de génération en génération.</p>
+        </div>
+        <div class="card">
+          <h3>Tissus sélectionnés</h3>
+          <p>Wax, bazin, bogolan, lin — nous choisissons des tissus durables, agréables à porter et porteurs d'histoire.</p>
+        </div>
+        <div class="card">
+          <h3>Coupes modernes</h3>
+          <p>Des silhouettes actuelles, pensées pour le bureau, les cérémonies et le quotidien. Pas de folklorique.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFRES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <small>Offres</small>
+        <h2>Choisissez votre <em>formule</em></h2>
+      </div>
+      <div class="offers">
+        <div class="offer">
+          <h3>Prêt-à-porter</h3>
+          <p>Pièces disponibles en tailles standard, expédiées sous 48 h. Idéal pour découvrir la maison.</p>
+          <div class="price">À partir de 45 000 FCFA</div>
+        </div>
+        <div class="offer main">
+          <h3>Sur-mesure</h3>
+          <p>Prenez vos mesures avec nous, choisissez votre tissu et vos finitions. Une pièce unique, à votre image.</p>
+          <div class="price">À partir de 95 000 FCFA</div>
+        </div>
+        <div class="offer">
+          <h3>Cérémonie</h3>
+          <p>Pour les grands jours : costume complet, broderies personnalisées, délai 3 à 4 semaines.</p>
+          <div class="price">Sur devis</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section class="contact-cta">
+    <h2>Une question ? <em>Nous sommes là.</em></h2>
+    <p>Conseil taille, commande spéciale, suivi de livraison — nous répondons sous 24 h.</p>
+    <a class="btn" href="contact.html">Nous contacter</a>
+    <a class="btn" href="https://wa.me/221767767702" target="_blank" rel="noopener" style="margin-left:8px;">WhatsApp</a>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  © <span id="y"></span> Bakrine &amp; Co — Dakar, Sénégal
+</footer>
+
+<script type="module">
+  import { products, collections, loadData } from './assets/js/products.js';
+
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // Compteur panier
+  (function updateCartCount() {
+    try {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const count = cart.reduce((s, i) => s + (i.qty || 1), 0);
+      document.getElementById('cartCount').textContent = count;
+    } catch (e) {}
+  })();
+
+  // Carrousel
+  (function () {
+    const slides = document.querySelectorAll('.slide');
+    let i = 0;
+    function show(n) {
+      slides[i].classList.remove('on');
+      i = (n + slides.length) % slides.length;
+      slides[i].classList.add('on');
+    }
+    document.querySelectorAll('.arr').forEach(btn => {
+      btn.addEventListener('click', () => show(i + Number(btn.dataset.slide)));
+    });
+    setInterval(() => show(i + 1), 7000);
+  })();
+
+  // Reveal au scroll
+  (function () {
+    const els = document.querySelectorAll('.section, .benefits, .contact-cta');
+    els.forEach(el => el.classList.add('reveal'));
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => obs.observe(el));
+  })();
+
+  // Données dynamiques
+  async function initHome() {
+    await loadData();
+
+    // Collections
+    const cGrid = document.getElementById('collections-grid');
+    if (cGrid) {
+      cGrid.innerHTML = collections.slice(0, 4).map(c => `
+        <a class="collection-card" href="boutique.html?category=${encodeURIComponent(c.slug)}">
+          <img src="${c.image_url || ''}" alt="${c.name_fr}">
+          <div class="overlay"></div>
+          <div class="txt">
+            <h3>${c.name_fr}</h3>
+            <small>Découvrir</small>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    // Produits
+    const pGrid = document.getElementById('products-grid');
+    if (pGrid) {
+      pGrid.innerHTML = products.slice(0, 4).map(p => `
+        <a class="new-card" href="produit.html?slug=${encodeURIComponent(p.slug)}">
+          <div class="img">
+            <img src="${p.product_images?.[0]?.url || ''}" alt="${p.name_fr}" loading="lazy">
+            <span class="price">${new Intl.NumberFormat('fr-FR').format(p.price_xof)} FCFA</span>
+          </div>
+          <div class="meta">
+            <small>${p.fabric || p.category || ''}</small>
+            <h3>${p.name_fr}</h3>
+          </div>
+        </a>
+      `).join('');
+    }
+  }
+  initHome();
+</script>
+
 </body>
 </html>
