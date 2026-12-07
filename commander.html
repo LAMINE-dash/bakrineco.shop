@@ -2,133 +2,339 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Commander — Bakrine & Co</title>
-  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Commander — Bakrine &amp; Co</title>
+  <link rel="canonical" href="https://bakrineco.shop/commander.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://wamrraarelxsmiksoqhe.supabase.co; connect-src 'self' https://wamrraarelxsmiksoqhe.supabase.co;">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <style>
+    .checkout { max-width: var(--maxw); margin: 0 auto; padding: 48px 24px 80px; }
+    .checkout h1 { font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin-bottom: 8px; }
+    .checkout .sub { color: var(--mut); margin-bottom: 40px; }
+    .checkout-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
+    @media (max-width: 900px) { .checkout-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+    .form-card { background: #fff; border: 1px solid var(--line); padding: 32px; }
+    .field { margin-bottom: 20px; }
+    .field label { display: block; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); margin-bottom: 8px; }
+    .field input, .field textarea {
+      width: 100%; padding: 12px 14px; font: inherit; font-size: 1rem;
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      outline: none; transition: border-color .2s;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--ink); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+
+    .recap { background: var(--grey); padding: 32px; align-self: start; position: sticky; top: 100px; }
+    .recap h2 { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 500; margin-bottom: 20px; }
+    .recap-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .recap-item:last-child { border-bottom: 0; }
+    .recap-item img { width: 56px; height: 72px; object-fit: cover; background: #fff; }
+    .recap-item .name { font-size: .95rem; color: var(--ink); margin: 0 0 2px; }
+    .recap-item .meta { font-size: .8rem; color: var(--mut); margin: 0; }
+    .recap-item .price { font-size: .9rem; color: var(--acc); margin: 4px 0 0; font-weight: 500; }
+    .recap-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .recap-total .amount { font-family: var(--font-serif); font-size: 1.5rem; }
+    .recap-total .eur { font-size: .8rem; color: var(--mut); display: block; text-align: right; }
+
+    .wa-submit {
+      display: block; width: 100%; margin-top: 24px;
+      padding: 16px; background: #25D366; color: #fff;
+      border: 0; font: inherit; font-size: 1rem; font-weight: 500;
+      cursor: pointer; transition: background .2s;
+    }
+    .wa-submit:hover { background: #1faa52; }
+
+    /* Drawer Panier */
+    .cart-overlay { position: fixed; inset: 0; background: rgba(17,17,17,.5); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .cart-overlay.open { opacity: 1; pointer-events: auto; }
+    .cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 420px; background: #fff; z-index: 70; display: flex; flex-direction: column; transform: translateX(100%); transition: transform .35s ease; box-shadow: -10px 0 30px rgba(0,0,0,.08); }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-drawer .head { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+    .cart-drawer .head h2 { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 500; }
+    .cart-drawer .head button { background: none; border: 0; font-size: 1.4rem; cursor: pointer; color: var(--mut); padding: 4px; }
+    .cart-drawer .body { flex: 1; overflow-y: auto; padding: 16px 24px; }
+    .cart-drawer .foot { padding: 20px 24px; border-top: 1px solid var(--line); }
+    .cart-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+    .cart-total .label { color: var(--mut); font-size: .9rem; }
+    .cart-total .amount { font-family: var(--font-serif); font-size: 1.6rem; }
+    .cart-total .eur { color: var(--mut); font-size: .8rem; display: block; text-align: right; }
+    .btn-block { display: block; width: 100%; text-align: center; }
+  </style>
 </head>
-<body class="bg-cream text-ink font-sans">
+<body>
 
-  <div id="header"></div>
-
-  <main class="max-w-7xl mx-auto px-6 py-20">
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="Bakrine & Co">
+    </a>
     
-    <header class="text-center mb-16">
-      <span class="text-xs tracking-[0.3em] text-terracotta uppercase">Commande</span>
-      <h1 class="mt-4 font-serif text-4xl md:text-5xl text-forest">Finalisez votre commande</h1>
-      <p class="mt-4 text-ink/60 max-w-lg mx-auto">Remplissez vos informations. Vous serez redirigé vers WhatsApp pour confirmer.</p>
-    </header>
-
-    <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+    <nav aria-label="Navigation principale" id="mainNav">
+      <a href="index.html">Accueil</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    
+    <div class="actions">
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+      </button>
       
-      <!-- Formulaire -->
-      <div class="lg:col-span-3">
-        <form id="orderForm" class="space-y-6 bg-white/50 p-8 md:p-10 rounded-3xl border border-ink/5">
-          
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label class="block text-sm font-medium mb-2">Nom complet *</label>
-              <input type="text" name="name" required class="w-full px-5 py-3 rounded-xl border border-ink/15 focus:outline-none focus:border-terracotta bg-cream">
-            </div>
-            <div>
-              <label class="block text-sm font-medium mb-2">Téléphone *</label>
-              <input type="tel" name="phone" required class="w-full px-5 py-3 rounded-xl border border-ink/15 focus:outline-none focus:border-terracotta bg-cream">
-            </div>
-          </div>
+      <button class="cart-link" type="button" id="openCart" aria-label="Ouvrir le panier">
+        Panier <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
 
-          <div>
-            <label class="block text-sm font-medium mb-2">Email *</label>
-            <input type="email" name="email" required class="w-full px-5 py-3 rounded-xl border border-ink/15 focus:outline-none focus:border-terracotta bg-cream">
-          </div>
+<main class="checkout" id="app">
+  <h1>Finaliser la commande</h1>
+  <p class="sub">Remplissez vos informations. Vous serez redirigé vers WhatsApp pour confirmer.</p>
 
-          <div>
-            <label class="block text-sm font-medium mb-2">Adresse complète *</label>
-            <input type="text" name="address" required class="w-full px-5 py-3 rounded-xl border border-ink/15 focus:outline-none focus:border-terracotta bg-cream">
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <label class="block text-sm font-medium mb-2">Pays *</label>
-              <input type="text" name="country" required class="w-full px-5 py-3 rounded-xl border border-ink/15 focus:outline-none focus:border-terracotta bg-cream">
-            </div>
-            <div>
-              <label class="block text-sm font-medium mb-2">Ville</label>
-              <input type="text" name="city" class="w-full px-5 py-3 rounded-xl border border-ink/15 focus:outline-none focus:border-terracotta bg-cream">
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-sm font-medium mb-2">Notes (optionnel)</label>
-            <textarea name="notes" rows="3" class="w-full px-5 py-3 rounded-xl border border-ink/15 focus:outline-none focus:border-terracotta bg-cream"></textarea>
-          </div>
-
-          <button type="button" onclick="window.sendWhatsAppOrder()" class="w-full py-4 bg-[#25D366] hover:bg-[#1faa52] text-white rounded-full text-lg font-medium transition-colors shadow-lg shadow-green-500/20">
-            Commander via WhatsApp
-          </button>
-        </form>
-      </div>
-
-      <!-- Récapitulatif -->
-      <div class="lg:col-span-2">
-        <div class="bg-cream rounded-3xl p-8 border border-ink/5 lg:sticky lg:top-28">
-          <div id="orderSummary">
-            <!-- Le JS va injecter le récapitulatif ici -->
-            <p class="text-center text-ink/50 py-10">Chargement du panier...</p>
-          </div>
+  <div class="checkout-grid">
+    <form class="form-card" id="orderForm">
+      <div class="field-row">
+        <div class="field">
+          <label for="name">Nom complet *</label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Téléphone *</label>
+          <input type="tel" id="phone" required>
         </div>
       </div>
+      <div class="field">
+        <label for="email">Email *</label>
+        <input type="email" id="email" required>
+      </div>
+      <div class="field">
+        <label for="address">Adresse complète *</label>
+        <input type="text" id="address" required>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="country">Pays *</label>
+          <input type="text" id="country" required>
+        </div>
+        <div class="field">
+          <label for="city">Ville</label>
+          <input type="text" id="city">
+        </div>
+      </div>
+      <div class="field">
+        <label for="notes">Notes (optionnel)</label>
+        <textarea id="notes" rows="3"></textarea>
+      </div>
+    </form>
 
+    <aside class="recap" id="recap"></aside>
+  </div>
+</main>
+
+<!-- DRAWER PANIER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Panier">
+  <div class="head">
+    <h2>Panier <span id="drawerCount" style="color:var(--acc)">(0)</span></h2>
+    <button type="button" id="closeCart" aria-label="Fermer le panier">✕</button>
+  </div>
+  <div class="body" id="cartBody"></div>
+  <div class="foot">
+    <div class="cart-total">
+      <span class="label">Total</span>
+      <div>
+        <span class="amount" id="cartTotalXof">0 FCFA</span>
+        <span class="eur" id="cartTotalEur">≈ 0,00 €</span>
+      </div>
     </div>
-  </main>
+    <a href="commander.html" class="btn dk btn-block">Passer commande</a>
+  </div>
+</aside>
 
-  <div id="footer"></div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <a class="footer-logo" href="index.html">Bakrine &amp; Co</a>
+      <p>Costumes et tenues africaines haut de gamme, faits main à Dakar.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Boutique</h4>
+      <ul>
+        <li><a href="boutique.html">Toutes les créations</a></li>
+        <li><a href="boutique.html?category=costume-classique">Costumes</a></li>
+        <li><a href="boutique.html?category=chemise-luxe">Chemises</a></li>
+        <li><a href="boutique.html?category=tenue-africaine">Tenues africaines</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Maison</h4>
+      <ul>
+        <li><a href="a-propos.html">Qui sommes-nous</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cgv.html">CGV</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:contact@bakrineco.shop">contact@bakrineco.shop</a></li>
+        <li><a href="https://wa.me/221767767702" target="_blank" rel="noopener">+221 76 776 77 02</a></li>
+        <li>Dakar, Sénégal</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © <span id="y"></span> Bakrine &amp; Co — Tous droits réservés.
+  </div>
+</footer>
 
-  <script src="https://unpkg.com/lucide@latest"></script>
-   <script type="module">
-    import { renderHeader, renderFooter } from './assets/js/layout.js'
-    import { getCart, clearCart } from './assets/js/cart.js'
-    import { buildWhatsAppMessage } from './assets/js/whatsapp.js' // On importe juste le message
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
 
-    renderHeader()
-    renderFooter()
+  // --- GESTION DU MENU MOBILE ---
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
 
-    setTimeout(() => {
-      const cart = getCart()
-      
-      if (cart.length === 0) {
-        window.location.href = 'boutique.html'
-        return
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+      const isOpen = mainNav.classList.contains('open');
+      menuToggle.innerHTML = isOpen 
+        ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>'
+        : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>';
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>';
+      });
+    });
+  }
+
+  // --- GESTION DU PANIER ---
+  const CART_KEY = 'cart';
+  const getCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } };
+  const saveCart = (cart) => { localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCounts(); };
+  const clearCart = () => localStorage.removeItem(CART_KEY);
+  const fmtXof = (n) => new Intl.NumberFormat('fr-FR').format(n) + ' FCFA';
+  const fmtEur = (n) => '≈ ' + Number(n || 0).toFixed(2).replace('.', ',') + ' €';
+
+  function updateCounts() {
+    const cart = getCart();
+    const count = cart.reduce((s, i) => s + (i.qty || 1), 0);
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('drawerCount').textContent = `(${count})`;
+    renderDrawer();
+  }
+
+  function renderDrawer() {
+    const cart = getCart();
+    const body = document.getElementById('cartBody');
+    const totalXof = cart.reduce((s, i) => s + (i.priceXof || 0) * (i.qty || 1), 0);
+    const totalEur = cart.reduce((s, i) => s + (i.priceEur || 0) * (i.qty || 1), 0);
+    document.getElementById('cartTotalXof').textContent = fmtXof(totalXof);
+    document.getElementById('cartTotalEur').textContent = fmtEur(totalEur);
+
+    if (cart.length === 0) {
+      body.innerHTML = `<p style="text-align:center; color:var(--mut); padding:32px 0;">Votre panier est vide.</p>`;
+      return;
+    }
+    body.innerHTML = cart.map((item, idx) => `
+      <div class="cart-line" style="display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--line);">
+        <img src="${item.image || ''}" alt="" style="width:60px; height:76px; object-fit:cover;">
+        <div style="flex:1;">
+          <p style="margin:0 0 4px; font-weight:500;">${item.name || 'Article'}</p>
+          <small style="color:var(--mut);">Taille ${item.size || '-'}</small>
+          <div style="color:var(--acc); font-weight:600; margin-top:4px;">${fmtXof((item.priceXof || 0) * (item.qty || 1))}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function openCart() {
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCart() {
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('openCart').addEventListener('click', openCart);
+  document.getElementById('closeCart').addEventListener('click', closeCart);
+  document.getElementById('cartOverlay').addEventListener('click', closeCart);
+
+  // --- AFFICHAGE DE LA COMMANDE ---
+  const cart = getCart();
+  if (!cart.length) {
+    // Si le panier est vide, on redirige vers la boutique
+    window.location.href = 'boutique.html';
+  } else {
+    const totalXof = cart.reduce((s, i) => s + (i.priceXof || 0) * (i.qty || 1), 0);
+    const totalEur = cart.reduce((s, i) => s + (i.priceEur || 0) * (i.qty || 1), 0);
+
+    document.getElementById('recap').innerHTML = `
+      <h2>Votre commande</h2>
+      ${cart.map(i => `
+        <div class="recap-item">
+          <img src="${i.image || ''}" alt="">
+          <div>
+            <p class="name">${i.name || 'Article'}</p>
+            <p class="meta">Taille ${i.size || '-'} × ${i.qty || 1}</p>
+            <p class="price">${fmtXof((i.priceXof || 0) * (i.qty || 1))}</p>
+          </div>
+        </div>
+      `).join('')}
+      <div class="recap-total">
+        <span>Total</span>
+        <div>
+          <div class="amount">${fmtXof(totalXof)}</div>
+          <div class="eur">${fmtEur(totalEur)}</div>
+        </div>
+      </div>
+      <button type="button" class="wa-submit" id="waSubmit">Commander via WhatsApp</button>
+    `;
+
+    document.getElementById('waSubmit').addEventListener('click', () => {
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const country = document.getElementById('country').value.trim();
+      const city = document.getElementById('city').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+
+      if (!name || !phone || !email || !address || !country) {
+        alert('Veuillez remplir tous les champs obligatoires (*).');
+        return;
       }
 
-      window.sendWhatsAppOrder = () => {
-        const name = document.querySelector('input[name="name"]').value
-        const phone = document.querySelector('input[name="phone"]').value
-        const email = document.querySelector('input[name="email"]').value
-        const address = document.querySelector('input[name="address"]').value
-        const country = document.querySelector('input[name="country"]').value
-        const city = document.querySelector('input[name="city"]').value
+      let msg = `Bonjour Bakrine & Co,%0A%0ANouvelle commande :%0A%0A`;
+      cart.forEach(i => {
+        msg += `• ${encodeURIComponent(i.name)} — Taille ${encodeURIComponent(i.size)} × ${i.qty} — ${encodeURIComponent(fmtXof((i.priceXof||0)*(i.qty||1)))}%0A`;
+      });
+      msg += `%0ATotal : ${encodeURIComponent(fmtXof(totalXof))} (${encodeURIComponent(fmtEur(totalEur))})%0A%0A`;
+      msg += `— Client —%0ANom : ${encodeURIComponent(name)}%0ATéléphone : ${encodeURIComponent(phone)}%0AEmail : ${encodeURIComponent(email)}%0AAdresse : ${encodeURIComponent(address)}${city ? ', ' + encodeURIComponent(city) : ''}%0APays : ${encodeURIComponent(country)}%0A`;
+      if (notes) msg += `Notes : ${encodeURIComponent(notes)}%0A`;
 
-        if (!name || !phone || !email || !address || !country) {
-          alert("Veuillez remplir tous les champs obligatoires (*).")
-          return
-        }
+      window.open(`https://wa.me/221767767702?text=${msg}`, '_blank');
+      clearCart();
+      setTimeout(() => { window.location.href = 'merci.html'; }, 800);
+    });
+  }
 
-        const customer = { name, phone, email, address, country, city, notes: '' }
-        
-        // ON FORCE LE NUMÉRO ICI
-        const message = buildWhatsAppMessage(cart, customer)
-        const url = `https://wa.me/33765263917?text=${encodeURIComponent(message)}`
-        window.open(url, '_blank')
+  updateCounts();
+</script>
 
-        clearCart()
-        setTimeout(() => {
-          window.location.href = 'merci.html'
-        }, 1000)
-      }
-    }, 200)
-  </script>
 </body>
 </html>
