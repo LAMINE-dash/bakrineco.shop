@@ -2,112 +2,283 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://wamrraarelxsmiksoqhe.supabase.co; connect-src 'self' https://wamrraarelxsmiksoqhe.supabase.co;">
-  <title>Contact — Bakrine & Co</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact — Bakrine &amp; Co</title>
   <meta name="description" content="Contactez-nous pour toute question sur nos produits, commandes ou livraisons.">
   <link rel="canonical" href="https://bakrineco.shop/contact.html">
-  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/input.css">
+  <style>
+    .contact-page { max-width: var(--maxw); margin: 0 auto; padding: 64px 24px 80px; }
+    .contact-page h1 { font-family: var(--font-serif); font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 400; text-align: center; margin-bottom: 12px; }
+    .contact-page h1 em { font-style: italic; color: var(--acc); }
+    .contact-page .sub { text-align: center; color: var(--mut); margin-bottom: 64px; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+    .contact-info { list-style: none; padding: 0; margin: 0 0 32px; }
+    .contact-info li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .contact-info li:first-child { border-top: 1px solid var(--line); }
+    .contact-info .label { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--mut); margin-bottom: 6px; display: block; }
+    .contact-info a { color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+    .contact-info a:hover { color: var(--acc); }
+
+    .map { width: 100%; height: 280px; border: 0; display: block; filter: grayscale(20%); }
+
+    .form-card { background: var(--grey); padding: 32px; }
+    .form-card h2 { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 500; margin-bottom: 20px; }
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); margin-bottom: 8px; }
+    .field input, .field textarea {
+      width: 100%; padding: 12px 14px; font: inherit; font-size: 1rem;
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      outline: none; transition: border-color .2s;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--ink); }
+    .form-card .btn { width: 100%; margin-top: 8px; }
+
+    /* Drawer Panier */
+    .cart-overlay { position: fixed; inset: 0; background: rgba(17,17,17,.5); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .cart-overlay.open { opacity: 1; pointer-events: auto; }
+    .cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 420px; background: #fff; z-index: 70; display: flex; flex-direction: column; transform: translateX(100%); transition: transform .35s ease; box-shadow: -10px 0 30px rgba(0,0,0,.08); }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-drawer .head { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+    .cart-drawer .head h2 { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 500; }
+    .cart-drawer .head button { background: none; border: 0; font-size: 1.4rem; cursor: pointer; color: var(--mut); padding: 4px; }
+    .cart-drawer .body { flex: 1; overflow-y: auto; padding: 16px 24px; }
+    .cart-drawer .foot { padding: 20px 24px; border-top: 1px solid var(--line); }
+    .cart-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+    .cart-total .label { color: var(--mut); font-size: .9rem; }
+    .cart-total .amount { font-family: var(--font-serif); font-size: 1.6rem; }
+    .cart-total .eur { color: var(--mut); font-size: .8rem; display: block; text-align: right; }
+    .btn-block { display: block; width: 100%; text-align: center; }
+  </style>
 </head>
-<body class="bg-cream text-ink font-sans">
+<body>
 
-  <div id="header"></div>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="Bakrine & Co">
+    </a>
+    
+    <nav aria-label="Navigation principale" id="mainNav">
+      <a href="index.html">Accueil</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    
+    <div class="actions">
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+      </button>
+      
+      <button class="cart-link" type="button" id="openCart" aria-label="Ouvrir le panier">
+        Panier <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
 
-  <main class="max-w-7xl mx-auto px-6 py-24">
-    <header class="text-center mb-20">
-      <span class="text-xs tracking-[0.4em] text-terracotta uppercase">Contact</span>
-      <h1 class="mt-4 font-serif text-5xl md:text-6xl text-forest">Parlons-<em class="italic text-terracotta">en</em></h1>
-    </header>
+<main class="contact-page">
+  <h1>Parlons-<em>en</em></h1>
+  <p class="sub">Une question sur une pièce, une taille, une commande ? Nous répondons sous 24 h.</p>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-      <div class="space-y-10">
-        <ul class="space-y-8">
-          <li class="flex items-start gap-4">
-            <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0"><i data-lucide="mail" class="w-4 h-4 text-terracotta"></i></div>
-            <div><p class="text-xs text-ink/50 uppercase tracking-wider mb-1">Email</p><a href="mailto:contact@bakrineco.shop" class="text-lg text-forest hover:text-terracotta">contact@bakrineco.shop</a></div>
-          </li>
-          <li class="flex items-start gap-4">
-            <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0"><i data-lucide="phone" class="w-4 h-4 text-terracotta"></i></div>
-            <div><p class="text-xs text-ink/50 uppercase tracking-wider mb-1">Téléphone</p><a href="tel:+33 7 65 26 39 17" class="text-lg text-forest hover:text-terracotta">+33 7 65 26 39 17</a></div>
-          </li>
-        </ul>
-                <!-- CARTE GOOGLE MAPS -->
-        <div class="w-full h-64 rounded-2xl overflow-hidden shadow-sm border border-ink/5">
-          <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d123402.5373565124!2d-17.521555875954486!3d14.716200387581914!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xec1723d3e599e7b%3A0x6a9d5c2b2b4c4a4f!2sDakar%2C%20S%C3%A9n%C3%A9gal!5e0!3m2!1sfr!2s!4v1700000000000!5m2!1sfr!2s" 
-            width="100%" 
-            height="100%" 
-            style="border:0;" 
-            allowfullscreen="" 
-            loading="lazy" 
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
+  <div class="contact-grid">
+    <div>
+      <ul class="contact-info">
+        <li>
+          <span class="label">Email</span>
+          <a href="mailto:contact@bakrineco.shop">contact@bakrineco.shop</a>
+        </li>
+        <li>
+          <span class="label">Téléphone / WhatsApp</span>
+          <a href="https://wa.me/221767767702" target="_blank" rel="noopener">+221 76 776 77 02</a>
+        </li>
+        <li>
+          <span class="label">Atelier</span>
+          <span style="color:var(--ink); font-size:1.05rem;">Dakar, Sénégal</span>
+        </li>
+      </ul>
+      <iframe class="map" src="https://www.google.com/maps?q=Dakar,Senegal&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <form class="form-card" id="contactForm">
+      <h2>Envoyez-nous un message</h2>
+      <div class="field">
+        <label for="cname">Nom complet *</label>
+        <input type="text" id="cname" required>
       </div>
+      <div class="field">
+        <label for="cemail">Email *</label>
+        <input type="email" id="cemail" required>
+      </div>
+      <div class="field">
+        <label for="cmessage">Message *</label>
+        <textarea id="cmessage" rows="5" required></textarea>
+      </div>
+      <button type="submit" class="btn dk">Envoyer via WhatsApp</button>
+    </form>
+  </div>
+</main>
 
-      <div class="bg-white/50 p-8 md:p-10 rounded-3xl border border-ink/5 shadow-sm">
-        <form onsubmit="event.preventDefault(); alert('Merci ! Votre message a bien été envoyé.');" class="space-y-5">
-          <div><label class="block text-sm font-medium mb-2">Nom complet *</label><input type="text" required class="w-full px-5 py-3 rounded-xl border border-ink/10 bg-cream"></div>
-          <div><label class="block text-sm font-medium mb-2">Email *</label><input type="email" required class="w-full px-5 py-3 rounded-xl border border-ink/10 bg-cream"></div>
-          <div><label class="block text-sm font-medium mb-2">Message *</label><textarea rows="5" required class="w-full px-5 py-3 rounded-xl border border-ink/10 bg-cream"></textarea></div>
-          <button type="submit" class="w-full bg-terracotta text-white py-4 rounded-full font-medium shadow-lg">Envoyer le message</button>
-        </form>
+<!-- DRAWER PANIER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Panier">
+  <div class="head">
+    <h2>Panier <span id="drawerCount" style="color:var(--acc)">(0)</span></h2>
+    <button type="button" id="closeCart" aria-label="Fermer le panier">✕</button>
+  </div>
+  <div class="body" id="cartBody"></div>
+  <div class="foot">
+    <div class="cart-total">
+      <span class="label">Total</span>
+      <div>
+        <span class="amount" id="cartTotalXof">0 FCFA</span>
+        <span class="eur" id="cartTotalEur">≈ 0,00 €</span>
       </div>
     </div>
-        <!-- SECTION AIDE RAPIDE (À ajouter juste avant le footer) -->
-    <section class="bg-forest text-cream py-20 mt-12">
-      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        
-        <!-- Texte -->
-        <div class="space-y-6">
-          <span class="text-xs tracking-[0.4em] text-gold uppercase">Service Client</span>
-          <h2 class="font-serif text-4xl md:text-5xl leading-tight">
-            Une question ? <br> <em class="italic text-gold">Nous sommes là.</em>
-          </h2>
-          <p class="text-cream/70 text-lg max-w-md">
-            Que ce soit pour un conseil sur les tailles, une commande spéciale ou un suivi de livraison, notre équipe vous répond en moins de 24h.
-          </p>
+    <a href="commander.html" class="btn dk btn-block">Passer commande</a>
+  </div>
+</aside>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <a class="footer-logo" href="index.html">Bakrine &amp; Co</a>
+      <p>Costumes et tenues africaines haut de gamme, faits main à Dakar.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Boutique</h4>
+      <ul>
+        <li><a href="boutique.html">Toutes les créations</a></li>
+        <li><a href="boutique.html?category=costume-classique">Costumes</a></li>
+        <li><a href="boutique.html?category=chemise-luxe">Chemises</a></li>
+        <li><a href="boutique.html?category=tenue-africaine">Tenues africaines</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Maison</h4>
+      <ul>
+        <li><a href="a-propos.html">Qui sommes-nous</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cgv.html">CGV</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:contact@bakrineco.shop">contact@bakrineco.shop</a></li>
+        <li><a href="https://wa.me/221767767702" target="_blank" rel="noopener">+221 76 776 77 02</a></li>
+        <li>Dakar, Sénégal</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © <span id="y"></span> Bakrine &amp; Co — Tous droits réservés.
+  </div>
+</footer>
+
+<script>
+  // Année
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // --- GESTION DU MENU MOBILE ---
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+      const isOpen = mainNav.classList.contains('open');
+      menuToggle.innerHTML = isOpen 
+        ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>'
+        : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>';
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>';
+      });
+    });
+  }
+
+  // --- GESTION DU PANIER ---
+  const CART_KEY = 'cart';
+  function getCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } }
+  function saveCart(cart) { localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCounts(); }
+  
+  function updateCounts() {
+    const cart = getCart();
+    const count = cart.reduce((s, i) => s + (i.qty || 1), 0);
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('drawerCount').textContent = `(${count})`;
+    renderDrawer();
+  }
+
+  function fmtXof(n) { return new Intl.NumberFormat('fr-FR').format(n) + ' FCFA'; }
+  function fmtEur(n) { return '≈ ' + n.toFixed(2).replace('.', ',') + ' €'; }
+
+  function renderDrawer() {
+    const cart = getCart();
+    const body = document.getElementById('cartBody');
+    const totalXof = cart.reduce((s, i) => s + (i.priceXof || 0) * (i.qty || 1), 0);
+    const totalEur = cart.reduce((s, i) => s + (i.priceEur || 0) * (i.qty || 1), 0);
+    document.getElementById('cartTotalXof').textContent = fmtXof(totalXof);
+    document.getElementById('cartTotalEur').textContent = fmtEur(totalEur);
+
+    if (cart.length === 0) {
+      body.innerHTML = `<p style="text-align:center; color:var(--mut); padding:32px 0;">Votre panier est vide.</p>`;
+      return;
+    }
+    
+    body.innerHTML = cart.map((item, idx) => `
+      <div class="cart-line" style="display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--line);">
+        <img src="${item.image || ''}" alt="" style="width:60px; height:76px; object-fit:cover;">
+        <div style="flex:1;">
+          <p style="margin:0 0 4px; font-weight:500;">${item.name || 'Article'}</p>
+          <small style="color:var(--mut);">Taille ${item.size || '-'}</small>
+          <div style="color:var(--acc); font-weight:600; margin-top:4px;">${fmtXof((item.priceXof || 0) * (item.qty || 1))}</div>
         </div>
-
-        <!-- Boutons d'action -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          
-          <!-- WhatsApp -->
-          <a href="https://wa.me/33 7 65 26 39 17" target="_blank" class="group bg-[#25D366] hover:bg-[#1faa52] transition-colors p-6 rounded-2xl flex flex-col items-start justify-between h-40">
-            <svg class="w-8 h-8 text-white mb-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-            <div>
-              <p class="text-white/70 text-xs uppercase tracking-wider mb-1">Discuter maintenant</p>
-              <p class="text-white font-medium text-lg">WhatsApp</p>
-            </div>
-          </a>
-
-          <!-- Email -->
-          <a href="mailto:@bakrineco.shop" class="group bg-cream/10 hover:bg-cream/20 border border-cream/20 transition-colors p-6 rounded-2xl flex flex-col items-start justify-between h-40">
-            <svg class="w-8 h-8 text-gold mb-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
-            <div>
-              <p class="text-cream/70 text-xs uppercase tracking-wider mb-1">Écrivez-nous</p>
-              <p class="text-cream font-medium text-lg">Par Email</p>
-            </div>
-          </a>
-
-        </div>
-
       </div>
-    </section>
-  </main>
+    `).join('');
+  }
 
-  <div id="footer"></div>
+  function openCart() {
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCart() {
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('openCart').addEventListener('click', openCart);
+  document.getElementById('closeCart').addEventListener('click', closeCart);
+  document.getElementById('cartOverlay').addEventListener('click', closeCart);
+  
+  updateCounts();
 
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script type="module">
-    import { renderHeader, renderFooter } from './assets/js/layout.js'
-    renderHeader()
-    renderFooter()
-    if (window.lucide) window.lucide.createIcons()
-  </script>
-  <script type="module" src="assets/js/animations.js"></script>
+  // --- FORMULAIRE CONTACT VERS WHATSAPP ---
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('cname').value.trim();
+    const email = document.getElementById('cemail').value.trim();
+    const message = document.getElementById('cmessage').value.trim();
+    if (!name || !email || !message) return;
+    const text = `Bonjour Bakrine & Co,%0A%0ANom : ${encodeURIComponent(name)}%0AEmail : ${encodeURIComponent(email)}%0A%0A${encodeURIComponent(message)}`;
+    window.open(`https://wa.me/221767767702?text=${text}`, '_blank');
+  });
+</script>
+
 </body>
 </html>
