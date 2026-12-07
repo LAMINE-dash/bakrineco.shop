@@ -2,103 +2,339 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>À propos — Bakrine & Co</title>
-  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
-  <meta name="description" content="Découvrez l'histoire de Bakrine & Co, notre savoir-faire artisanal et nos valeurs.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Qui sommes-nous — Bakrine &amp; Co</title>
+  <meta name="description" content="Découvrez l'histoire de Bakrine &amp; Co, notre savoir-faire artisanal et nos valeurs.">
   <link rel="canonical" href="https://bakrineco.shop/a-propos.html">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://wamrraarelxsmiksoqhe.supabase.co; connect-src 'self' https://wamrraarelxsmiksoqhe.supabase.co;">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/input.css">
+  <style>
+    /* --- HERO A PROPOS --- */
+    .about-hero { background: var(--ink); color: #fff; padding: 120px 24px; text-align: center; }
+    .about-hero small { letter-spacing: .4em; text-transform: uppercase; color: #c9a24a; font-size: .75rem; }
+    .about-hero h1 { font-family: var(--font-serif); font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 400; margin-top: 16px; line-height: 1.1; }
+    .about-hero h1 em { font-style: italic; color: #c9a24a; }
+
+    /* --- SECTIONS HISTOIRE --- */
+    .about-section { max-width: var(--maxw); margin: 0 auto; padding: 100px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .about-section.reverse .img { order: -1; }
+    @media (max-width: 900px) { .about-section { grid-template-columns: 1fr; gap: 32px; } .about-section.reverse .img { order: 0; } }
+
+    .about-section .txt small { letter-spacing: .3em; text-transform: uppercase; color: var(--acc); font-size: .75rem; }
+    .about-section .txt h2 { font-family: var(--font-serif); font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 400; margin: 16px 0 20px; line-height: 1.15; }
+    .about-section .txt h2 em { font-style: italic; color: var(--acc); }
+    .about-section .txt p { color: var(--mut); font-size: 1.05rem; line-height: 1.8; margin-bottom: 16px; }
+    .about-section .img { aspect-ratio: 4 / 5; overflow: hidden; background: var(--grey); border-radius: 16px; }
+    .about-section .img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* --- VALEURS --- */
+    .values { background: var(--grey); padding: 100px 24px; }
+    .values .inner { max-width: var(--maxw); margin: 0 auto; text-align: center; }
+    .values h2 { font-family: var(--font-serif); font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 400; margin-bottom: 48px; }
+    .values .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    @media (max-width: 800px) { .values .grid { grid-template-columns: 1fr; gap: 24px; } }
+    .value h3 { font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: 8px; color: var(--ink); }
+    .value p { color: var(--mut); font-size: .95rem; margin: 0; }
+
+    /* --- CHIFFRES --- */
+    .stats { background: var(--ink); color: #fff; padding: 80px 24px; border-top: 1px solid #222; }
+    .stats .grid { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+    @media (max-width: 800px) { .stats .grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat h3 { font-family: var(--font-serif); font-size: 3rem; color: #c9a24a; margin-bottom: 8px; }
+    .stat p { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: #888; margin: 0; }
+
+    /* --- CTA FINAL --- */
+    .cta-final { background: var(--grey); color: var(--ink); padding: 100px 24px; text-align: center; }
+    .cta-final h2 { font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; margin-bottom: 16px; }
+    .cta-final h2 em { font-style: italic; color: var(--acc); }
+    .cta-final p { color: var(--mut); margin-bottom: 32px; }
+
+    /* --- FOOTER --- */
+    .site-footer { border-top: 1px solid var(--line); padding: 64px 24px 24px; font-size: .95rem; color: var(--mut); }
+    .footer-inner { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+    @media (max-width: 800px) { .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; } }
+    @media (max-width: 520px) { .footer-inner { grid-template-columns: 1fr; } }
+    .footer-logo { font-family: var(--font-serif); font-weight: 700; font-size: 1.4rem; color: var(--ink); text-decoration: none; display: inline-block; margin-bottom: 12px; }
+    .footer-col p { margin: 0; max-width: 32ch; }
+    .footer-col h4 { font-family: var(--font-sans); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); margin: 0 0 14px; font-weight: 600; }
+    .footer-col ul { list-style: none; padding: 0; margin: 0; }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul a { color: var(--mut); text-decoration: none; transition: color .2s; }
+    .footer-col ul a:hover { color: var(--acc); }
+    .footer-bottom { max-width: var(--maxw); margin: 48px auto 0; padding-top: 20px; border-top: 1px solid var(--line); text-align: center; font-size: .85rem; color: var(--mut); }
+
+    /* --- DRAWER PANIER --- */
+    .cart-overlay { position: fixed; inset: 0; background: rgba(17,17,17,.5); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .cart-overlay.open { opacity: 1; pointer-events: auto; }
+    .cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 420px; background: #fff; z-index: 70; display: flex; flex-direction: column; transform: translateX(100%); transition: transform .35s ease; box-shadow: -10px 0 30px rgba(0,0,0,.08); }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-drawer .head { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+    .cart-drawer .head h2 { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 500; }
+    .cart-drawer .head button { background: none; border: 0; font-size: 1.4rem; cursor: pointer; color: var(--mut); padding: 4px; }
+    .cart-drawer .body { flex: 1; overflow-y: auto; padding: 16px 24px; }
+    .cart-drawer .foot { padding: 20px 24px; border-top: 1px solid var(--line); }
+    .cart-line { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .cart-line:last-child { border-bottom: 0; }
+    .cart-line img { width: 60px; height: 76px; object-fit: cover; background: var(--grey); }
+    .cart-line .info { flex: 1; }
+    .cart-line .info p { margin: 0 0 4px; font-size: .95rem; color: var(--ink); }
+    .cart-line .info small { color: var(--mut); font-size: .8rem; }
+    .cart-line .price { color: var(--acc); font-weight: 500; font-size: .9rem; margin-top: 4px; }
+    .cart-line .qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .cart-line .qty button { width: 24px; height: 24px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: .9rem; }
+    .cart-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+    .cart-total .label { color: var(--mut); font-size: .9rem; }
+    .cart-total .amount { font-family: var(--font-serif); font-size: 1.6rem; }
+    .cart-total .eur { color: var(--mut); font-size: .8rem; display: block; text-align: right; }
+    .btn-block { display: block; width: 100%; text-align: center; }
+  </style>
 </head>
-<body class="bg-cream text-ink font-sans">
+<body>
 
-  <div id="header"></div>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="Bakrine & Co" style="height: 48px; width: auto; display: block;">
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="a-propos.html" aria-current="page">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+      <div class="actions">
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+      </button>
+      
+      <button class="cart-link" type="button" id="openCart" aria-label="Ouvrir le panier">
+        Panier <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
 
-  <main>
-    <section class="relative h-[60vh] flex items-center justify-center bg-forest overflow-hidden">
-      <div class="absolute inset-0 z-0">
-        <img src="https://wamrraarelxsmiksoqhe.supabase.co/storage/v1/object/public/products/costume-mandarin/05-vert-emeraude.jpg" class="w-full h-full object-cover object-top" />
-        <div class="absolute inset-0" style="background-color: rgba(27, 67, 50, 0.85);"></div>
-      </div>
-      <div class="relative z-10 text-center px-6">
-        <span class="text-xs tracking-[0.4em] text-gold uppercase">Notre histoire</span>
-        <h1 class="mt-4 font-serif text-5xl md:text-6xl text-cream">Des tissus, des mains, <br><em class="italic text-gold">une âme</em></h1>
-      </div>
-    </section>
+<main>
+  <section class="about-hero">
+    <small>Notre histoire</small>
+    <h1>Des tissus, des mains,<br><em>une âme</em></h1>
+  </section>
 
-    <section class="max-w-7xl mx-auto px-6 py-24">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        <div class="space-y-6">
-          <div class="flex items-center gap-4"><span class="w-12 h-px bg-gold"></span><span class="text-xs tracking-[0.4em] text-terracotta uppercase">Notre parcours</span></div>
-          <h2 class="font-serif text-4xl md:text-5xl text-forest leading-tight">Un voyage entre <em class="italic text-terracotta">tradition</em> et <em class="italic text-terracotta">modernité</em></h2>
-          <div class="w-16 h-px bg-gold"></div>
-          <p class="text-lg text-ink/70 leading-relaxed">Tout a commencé par une passion : celle des tissus vibrants, des motifs porteurs de sens, et du savoir-faire transmis de génération en génération.</p>
+  <section class="about-section">
+    <div class="txt">
+      <small>Notre parcours</small>
+      <h2>Un voyage entre <em>tradition</em> et <em>modernité</em></h2>
+      <p>Tout a commencé par une passion : celle des tissus vibrants, des motifs porteurs de sens, et du savoir-faire transmis de génération en génération.</p>
+      <p>Bakrine &amp; Co est née à Dakar, de l'envie de proposer des costumes et des tenues africaines qui se portent au quotidien, sans renier leur héritage.</p>
+    </div>
+    <div class="img">
+      <img src="https://wamrraarelxsmiksoqhe.supabase.co/storage/v1/object/public/products/costume-mandarin/WhatsApp%20Image%202026-09-22%20at%2019.41.36.jpeg" alt="Atelier Bakrine &amp; Co">
+    </div>
+  </section>
+
+  <section class="about-section reverse">
+    <div class="txt">
+      <small>Le savoir-faire</small>
+      <h2>L'exigence du <em>travail bien fait</em></h2>
+      <p>Nous croyons que le vrai luxe réside dans les détails. Chaque bouton est cousu à la main, chaque couture est renforcée, chaque tissu est sélectionné pour sa qualité et sa capacité à durer.</p>
+      <p>Nos ateliers partenaires partagent notre vision : une mode qui respecte les traditions tout en embrassant la modernité.</p>
+    </div>
+    <div class="img">
+      <img src="https://wamrraarelxsmiksoqhe.supabase.co/storage/v1/object/public/products/costume-mandarin/WhatsApp%20Image%202026-09-22%20at%2021.49.16%20(1).jpeg" alt="Costume chocolat brodé">
+    </div>
+  </section>
+
+  <section class="values">
+    <div class="inner">
+      <h2>Nos valeurs</h2>
+      <div class="grid">
+        <div class="value">
+          <h3>Fait main</h3>
+          <p>Chaque pièce est unique, façonnée par des artisans que nous connaissons personnellement.</p>
         </div>
-        <div class="relative">
-          <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
-            <img src="https://wamrraarelxsmiksoqhe.supabase.co/storage/v1/object/public/products/costume-mandarin/WhatsApp%20Image%202026-09-22%20at%2019.41.36.jpeg" class="w-full h-full object-cover" />
+        <div class="value">
+          <h3>Éthique</h3>
+          <p>Les artisans sont rémunérés à leur juste valeur. Pas de production de masse, pas d'exploitation.</p>
+        </div>
+        <div class="value">
+          <h3>Durable</h3>
+          <p>Des tissus choisis pour durer des années, pas une saison. Le vrai luxe, c'est le temps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOUVELLE SECTION CHIFFRES -->
+  <section class="stats">
+    <div class="grid">
+      <div class="stat">
+        <h3>5+</h3>
+        <p>Années d'expertise</p>
+      </div>
+      <div class="stat">
+        <h3>1200+</h3>
+        <p>Clients satisfaits</p>
+      </div>
+      <div class="stat">
+        <h3>50+</h3>
+        <p>Pays livrés</p>
+      </div>
+      <div class="stat">
+        <h3>100%</h3>
+        <p>Fait main</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <h2>Découvrez nos <em>créations</em></h2>
+    <p>Chaque pièce est unique. Trouvez celle qui vous ressemble.</p>
+    <a class="btn dk" href="boutique.html">Explorer la boutique</a>
+  </section>
+</main>
+
+<!-- FOOTER COMPLET -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <a class="footer-logo" href="index.html">Bakrine &amp; Co</a>
+      <p>Costumes et tenues africaines haut de gamme, faits main à Dakar.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Boutique</h4>
+      <ul>
+        <li><a href="boutique.html">Toutes les créations</a></li>
+        <li><a href="boutique.html?category=costume-classique">Costumes</a></li>
+        <li><a href="boutique.html?category=chemise-luxe">Chemises</a></li>
+        <li><a href="boutique.html?category=tenue-africaine">Tenues africaines</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Maison</h4>
+      <ul>
+        <li><a href="a-propos.html">Qui sommes-nous</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cgv.html">CGV</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:contact@bakrineco.shop">contact@bakrineco.shop</a></li>
+        <li><a href="https://wa.me/221767767702" target="_blank" rel="noopener">+221 76 776 77 02</a></li>
+        <li>Dakar, Sénégal</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © <span id="y"></span> Bakrine &amp; Co — Tous droits réservés.
+  </div>
+</footer>
+
+<!-- DRAWER PANIER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Panier">
+  <div class="head">
+    <h2>Panier <span id="drawerCount" style="color:var(--acc)">(0)</span></h2>
+    <button type="button" id="closeCart" aria-label="Fermer le panier">✕</button>
+  </div>
+  <div class="body" id="cartBody"></div>
+  <div class="foot">
+    <div class="cart-total">
+      <span class="label">Total</span>
+      <div>
+        <span class="amount" id="cartTotalXof">0 FCFA</span>
+        <span class="eur" id="cartTotalEur">≈ 0,00 €</span>
+      </div>
+    </div>
+    <a href="commander.html" class="btn dk btn-block">Passer commande</a>
+  </div>
+</aside>
+
+<script>
+  // Année du footer
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // --- GESTION DU PANIER (identique aux autres pages) ---
+  const CART_KEY = 'cart';
+  function getCart() {
+    try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; }
+  }
+  function saveCart(cart) {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateCounts();
+  }
+  function updateCounts() {
+    const cart = getCart();
+    const count = cart.reduce((s, i) => s + (i.qty || 1), 0);
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('drawerCount').textContent = `(${count})`;
+    renderDrawer();
+  }
+  function fmtXof(n) { return new Intl.NumberFormat('fr-FR').format(n) + ' FCFA'; }
+  function fmtEur(n) { return '≈ ' + n.toFixed(2).replace('.', ',') + ' €'; }
+
+  function renderDrawer() {
+    const cart = getCart();
+    const body = document.getElementById('cartBody');
+    const totalXof = cart.reduce((s, i) => s + (i.priceXof || 0) * (i.qty || 1), 0);
+    const totalEur = cart.reduce((s, i) => s + (i.priceEur || 0) * (i.qty || 1), 0);
+    document.getElementById('cartTotalXof').textContent = fmtXof(totalXof);
+    document.getElementById('cartTotalEur').textContent = fmtEur(totalEur);
+
+    if (cart.length === 0) {
+      body.innerHTML = `<p style="text-align:center; color:var(--mut); padding:32px 0;">Votre panier est vide.</p>`;
+      return;
+    }
+    body.innerHTML = cart.map((item, idx) => `
+      <div class="cart-line">
+        <img src="${item.image || ''}" alt="">
+        <div class="info">
+          <p>${item.name || 'Article'}</p>
+          <small>Taille ${item.size || '-'}</small>
+          <div class="price">${fmtXof((item.priceXof || 0) * (item.qty || 1))}</div>
+          <div class="qty">
+            <button type="button" data-idx="${idx}" data-delta="-1">−</button>
+            <span>${item.qty || 1}</span>
+            <button type="button" data-idx="${idx}" data-delta="1">+</button>
           </div>
         </div>
       </div>
-    </section>
-          <!-- SECTION SAVOIR-FAIRE (Image à gauche, Texte à droite) -->
-    <section class="bg-cream/40 py-24">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          
-          <!-- Image (Maintenant à GAUCHE) -->
-          <div class="relative order-1 lg:order-1">
-            <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
-              <!-- J'ai mis une très belle image de votre catalogue (Costume Chocolat brodé) -->
-              <img src="https://wamrraarelxsmiksoqhe.supabase.co/storage/v1/object/public/products/costume-mandarin/WhatsApp%20Image%202026-09-22%20at%2021.49.16%20(1).jpeg" alt="Atelier Bakrine & Co" class="w-full h-full object-cover" />
-            </div>
-            <!-- Badge décoratif -->
-            <div class="absolute -bottom-6 -right-6 md:bottom-8 md:-right-8 bg-forest text-cream p-6 rounded-2xl shadow-xl hidden md:block max-w-[200px]">
-              <p class="font-serif text-4xl text-gold mb-1">100%</p>
-              <p class="text-sm font-medium">Fait main<br><span class="text-cream/60 font-light">avec passion</span></p>
-            </div>
-          </div>
+    `).join('');
 
-          <!-- Texte (Maintenant à DROITE) -->
-          <div class="space-y-6 order-2 lg:order-2">
-            <div class="flex items-center gap-4">
-              <span class="w-12 h-px bg-gold"></span>
-              <span class="text-xs tracking-[0.4em] text-terracotta uppercase">Le Savoir-Faire</span>
-            </div>
-            <h2 class="font-serif text-4xl md:text-5xl text-forest leading-tight">
-              L'exigence du <br> <em class="italic text-terracotta">travail bien fait</em>
-            </h2>
-            <div class="w-16 h-px bg-gold"></div>
-            <p class="text-lg text-ink/70 leading-relaxed">
-              Nous croyons que le vrai luxe réside dans les détails. Chaque bouton est cousu à la main, chaque couture est renforcée, chaque tissu est sélectionné pour sa qualité exceptionnelle et sa capacité à durer dans le temps.
-            </p>
-            <p class="text-lg text-ink/70 leading-relaxed">
-              Nos ateliers partenaires partagent notre vision : celle d'une mode qui respecte les traditions tout en embrassant la modernité. Le résultat ? Des pièces d'exception qui vous accompagneront pendant des années.
-            </p>
-          </div>
+    body.querySelectorAll('button[data-delta]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.idx);
+        const delta = Number(btn.dataset.delta);
+        const cart = getCart();
+        cart[idx].qty = Math.max(1, (cart[idx].qty || 1) + delta);
+        if (cart[idx].qty === 0) cart.splice(idx, 1);
+        saveCart(cart);
+      });
+    });
+  }
 
-        </div>
-      </div>
-    </section>
-        <!-- CTA FINAL -->
-    <section class="bg-forest text-cream py-24 text-center px-6">
-      <h2 class="font-serif text-4xl md:text-5xl mb-6">Découvrez nos <em class="italic text-gold">créations</em></h2>
-      <p class="text-cream/70 text-lg mb-10 max-w-xl mx-auto">Chaque pièce est unique. Trouvez celle qui vous ressemble.</p>
-      <a href="boutique.html" class="inline-block bg-terracotta hover:bg-terracotta-dark text-white px-10 py-4 rounded-full font-medium transition-all shadow-lg">
-        Explorer la boutique
-      </a>
-    </section>
-  </main>
+  function openCart() {
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCart() {
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('openCart').addEventListener('click', openCart);
+  document.getElementById('closeCart').addEventListener('click', closeCart);
+  document.getElementById('cartOverlay').addEventListener('click', closeCart);
 
-  <div id="footer"></div>
-
-  <script type="module">
-    import { renderHeader, renderFooter } from './assets/js/layout.js'
-    renderHeader()
-    renderFooter()
-  </script>
-  <script type="module" src="assets/js/animations.js"></script>
+  // Initialisation
+  updateCounts();
+</script>
 </body>
 </html>
