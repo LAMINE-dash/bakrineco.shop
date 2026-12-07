@@ -2,233 +2,344 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bakrine & Co — L'élégance africaine</title>
-  <meta name="description" content="Boutique de tenues africaines haut de gamme, costumes et chemises en lin.">
-  <meta name="google-site-verification" content="87vd57Elcgj8qD2NmIbdLxEfiZO6A6Dav9CeLkWjGws" />
-    <!-- Favicon standard -->
-  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
-  
-  <!-- Pour les écrans Apple (iPhone/iPad) -->
-  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bakrine &amp; Co — Costumes sur-mesure à Dakar</title>
+  <meta name="description" content="Bakrine &amp; Co, marque de costumes sur-mesure à Dakar. Col mao, broderies, costumes rayés — faits main par nos artisans.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  
-  <!-- Lottie pour les icônes animées -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/input.css">
 </head>
-<body class="bg-cream text-ink font-sans">
+<body>
 
-  <div id="header"></div>
-
-  <main>
-    <!-- HERO -->
-    <section class="relative min-h-[85vh] flex items-center justify-center bg-forest overflow-hidden">
-      <img src="https://wamrraarelxsmiksoqhe.supabase.co/storage/v1/object/public/products/costume-mandarin/WhatsApp%20Image%202026-09-22%20at%2019.40.45%20(1).jpeg" class="absolute inset-0 w-full h-full object-cover opacity-50" />
-      <div class="absolute inset-0" style="background-color: rgba(27, 67, 50, 0.75);"></div>
-      
-      <div class="relative z-10 text-center px-6 max-w-4xl">
-        <div class="flex items-center justify-center gap-4 mb-6">
-          <span class="w-12 h-px bg-gold"></span>
-          <span class="text-xs tracking-[0.4em] text-gold uppercase">Collection 2026</span>
-          <span class="w-12 h-px bg-gold"></span>
-        </div>
-        <h1 class="font-serif text-6xl md:text-8xl text-cream leading-tight mb-8 text-balance">
-          Chemise de luxe <br><em class="italic text-gold font-light">sur mesure</em>
-        </h1>
-        <p class="text-cream/80 text-lg md:text-xl mb-10 font-light">Des tenues uniques, tissées avec passion</p>
-        <a href="boutique.html" class="inline-block bg-terracotta hover:bg-terracotta-dark text-white px-10 py-4 rounded-full font-medium transition-all shadow-lg shadow-terracotta/20 hover:-translate-y-0.5">
-          Découvrir la boutique
-        </a>
-      </div>
-    </section>
-
-
-    <!-- COLLECTIONS -->
-    <section class="py-24 max-w-7xl mx-auto px-6">
-      <div class="text-center mb-16">
-        <span class="text-xs tracking-[0.4em] text-terracotta uppercase">Collections</span>
-        <h2 class="mt-4 text-4xl md:text-5xl font-serif text-forest">Explorez nos <em class="italic text-terracotta">univers</em></h2>
-      </div>
-      <div id="collections-grid" class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <!-- Injecté par JS -->
-      </div>
-    </section>
-     <!-- AVANTAGES (Icônes Lottie) -->
-    <section class="bg-forest text-cream border-y border-gold/10 py-12">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-          
-          <div class="flex flex-col items-center gap-3">
-            <div class="w-16 h-16"><div id="icon-truck" class="w-full h-full"></div></div>
-            <h3 class="font-serif text-lg">Livraison mondiale</h3>
-            <p class="text-[10px] uppercase tracking-widest text-cream/50">50+ pays desservis</p>
-          </div>
-
-          <div class="flex flex-col items-center gap-3">
-            <div class="w-16 h-16"><div id="icon-shield" class="w-full h-full"></div></div>
-            <h3 class="font-serif text-lg">Paiement sécurisé</h3>
-            <p class="text-[10px] uppercase tracking-widest text-cream/50">Via WhatsApp</p>
-          </div>
-
-          <div class="flex flex-col items-center gap-3">
-            <div class="w-16 h-16"><div id="icon-sparkle" class="w-full h-full"></div></div>
-            <h3 class="font-serif text-lg">Fait main</h3>
-            <p class="text-[10px] uppercase tracking-widest text-cream/50">Pièces uniques</p>
-          </div>
-
-          <div class="flex flex-col items-center gap-3">
-            <div class="w-16 h-16"><div id="icon-heart" class="w-full h-full"></div></div>
-            <h3 class="font-serif text-lg">Éthique</h3>
-            <p class="text-[10px] uppercase tracking-widest text-cream/50">Artisans valorisés</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- NOUVEAUTÉS -->
-    <section class="py-24 bg-cream/40">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="flex justify-between items-end mb-12 border-b border-ink/10 pb-6">
-          <h2 class="font-serif text-4xl text-forest">Dernières <em class="italic text-terracotta">créations</em></h2>
-          <a href="boutique.html" class="text-sm text-ink/50 hover:text-terracotta">Voir tout →</a>
-        </div>
-        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          <!-- Injecté par JS -->
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div id="footer"></div>
-
-  <!-- DRAWER PANIER -->
-  <div id="cartOverlay" class="hidden fixed inset-0 bg-ink/50 backdrop-blur-sm z-[60] transition-opacity" onclick="document.getElementById('cartDrawer').classList.add('translate-x-full'); this.classList.add('hidden'); document.body.style.overflow='';"></div>
-  <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-cream shadow-2xl z-[70] flex flex-col transition-transform duration-500 translate-x-full">
-    <div class="flex items-center justify-between px-6 py-5 border-b border-ink/10">
-      <h2 class="font-serif text-2xl text-forest">Panier <span id="cartDrawerCount" class="text-terracotta">(0)</span></h2>
-      <button onclick="document.getElementById('cartDrawer').classList.add('translate-x-full'); document.getElementById('cartOverlay').classList.add('hidden'); document.body.style.overflow='';" class="p-2 hover:text-terracotta">✕</button>
-    </div>
-    <div id="cartContent" class="flex-1 overflow-y-auto px-6 py-4"></div>
-    <div class="border-t border-ink/10 px-6 py-5 bg-cream">
-      <div class="flex items-center justify-between mb-4">
-        <span class="text-ink/60">Total</span>
-        <div class="text-right">
-          <p id="cartTotalXof" class="font-serif text-2xl text-forest">0 FCFA</p>
-          <p id="cartTotalEur" class="text-xs text-ink/50">≈ 0.00 €</p>
-        </div>
-      </div>
-      <a href="commander.html" class="block w-full text-center bg-terracotta hover:bg-terracotta-dark text-white px-6 py-4 rounded-full font-medium transition-colors">Passer commande</a>
-    </div>
-  </aside>
-
-  <!-- SCRIPTS -->
-  <script type="module">
-    import { renderHeader, renderFooter } from './assets/js/layout.js'
-    import { products, collections, loadData } from './assets/js/products.js'
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="Bakrine & Co">
+    </a>
     
-    renderHeader()
-    renderFooter()
-
-    async function initHome() {
-      // 1. Charger les données
-      await loadData()
+    <nav aria-label="Navigation principale" id="mainNav">
+      <a href="index.html">Accueil</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    
+    <div class="actions">
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+      </button>
       
-      // 2. Afficher les collections (version classique avec grille)
-      const collectionsGrid = document.getElementById('collections-grid')
-      if (collectionsGrid) {
-        collectionsGrid.innerHTML = collections.slice(0, 4).map(c => `
-          <a href="boutique.html?category=${c.slug}" class="group relative aspect-[3/4] overflow-hidden rounded-2xl bg-gold/10">
-            <img src="${c.image_url}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-            <div class="absolute inset-0 bg-gradient-to-t from-forest/90 via-forest/20 to-transparent"></div>
-            <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
-              <div>
-                <h3 class="font-serif text-2xl text-cream">${c.name_fr}</h3>
-                <p class="text-[10px] text-cream/60 uppercase tracking-widest mt-1">Découvrir</p>
-              </div>
-              <span class="w-8 h-8 rounded-full border border-cream/30 flex items-center justify-center group-hover:bg-terracotta group-hover:border-terracotta transition-colors">
-                <svg class="w-4 h-4 text-cream" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
-              </span>
-            </div>
-          </a>
-        `).join('')
-      }
+      <button class="cart-link" type="button" id="openCart" aria-label="Ouvrir le panier">
+        Panier <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
 
-      // 3. Afficher les produits
-      const productsGrid = document.getElementById('products-grid')
-      if (productsGrid) {
-        productsGrid.innerHTML = products.slice(0, 4).map(p => `
-          <a href="produit.html?slug=${p.slug}" onclick="localStorage.setItem('current-slug', '${p.slug}')" class="group block">
-            <div class="relative aspect-[3/4] overflow-hidden rounded-xl bg-gold/10">
-              <img src="${p.product_images?.[0]?.url}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-            </div>
-            <div class="mt-4 space-y-1">
-              <p class="text-[10px] text-ink/40 uppercase tracking-widest">${p.fabric || p.category}</p>
-              <h3 class="font-serif text-lg text-forest group-hover:text-terracotta transition-colors line-clamp-1">${p.name_fr}</h3>
-              <p class="text-base font-medium text-terracotta">${new Intl.NumberFormat('fr-FR').format(p.price_xof)} FCFA</p>
-            </div>
-          </a>
-        `).join('')
-      }
+<main>
+  <!-- HERO CARROUSEL -->
+  <section class="hero-modern">
+    <div class="hero-modern-inner">
+      
+      <!-- Slide 1 -->
+      <div class="hero-slide active">
+        <img src="https://wamrraarelxsmiksoqhe.supabase.co/storage/v1/object/public/products/costume-mandarin/WhatsApp%20Image%202026-09-22%20at%2019.40.45%20(1).jpeg" class="hero-bg" alt="Chemise de luxe">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span></span> Collection 2026 <span></span>
+          </div>
+          <h1>Chemise de luxe<br><em>sur mesure</em></h1>
+          <p>Des tenues uniques, tissées avec passion.</p>
+          <a href="boutique.html" class="hero-btn">Découvrir la boutique</a>
+        </div>
+      </div>
 
-      // 4. Initialiser les icônes Lottie
-      // ⚠️ Assurez-vous que les fichiers .json sont dans assets/icons/
-      const lottieIcons = [
-        { id: 'icon-truck', path: 'assets/icons/truck.json' },
-        { id: 'icon-shield', path: 'assets/icons/shield.json' },
-        { id: 'icon-sparkle', path: 'assets/icons/sparkle.json' },
-        { id: 'icon-heart', path: 'assets/icons/heart.json' }
-      ]
+      <!-- Slide 2 -->
+      <div class="hero-slide">
+        <img src="https://wamrraarelxsmiksoqhe.supabase.co/storage/v1/object/public/products/costume-mandarin/WhatsApp%20Image%202026-09-22%20at%2021.49.16%20(1).jpeg" class="hero-bg" alt="Costume rayé">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span></span> L'élégance <span></span>
+          </div>
+          <h1>Le costume rayé<br><em>pensé pour le bureau</em></h1>
+          <p>L'élégance au quotidien, sans compromis sur le confort.</p>
+          <a href="boutique.html" class="hero-btn">Voir la collection</a>
+        </div>
+      </div>
 
-      lottieIcons.forEach(icon => {
-        if (document.getElementById(icon.id)) {
-          lottie.loadAnimation({
-            container: document.getElementById(icon.id),
-            renderer: 'svg',
-            loop: true,
-            autoplay: true,
-            path: icon.path
-          })
-        }
-      })
+      <!-- Flèches de navigation -->
+      <div class="hero-arrows">
+        <button type="button" onclick="window.changeSlide(-1)" aria-label="Précédent">‹</button>
+        <button type="button" onclick="window.changeSlide(1)" aria-label="Suivant">›</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <small>Collections</small>
+        <h2>Explorez nos <em>univers</em></h2>
+      </div>
+      <div id="collections-grid" class="collections-grid"></div>
+    </div>
+  </section>
+
+  <!-- AVANTAGES -->
+  <section class="benefits">
+    <div class="wrap">
+      <div class="grid">
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h13v10H3z"/><path d="M16 10h4l1 4v3h-5"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+          <h3>Livraison mondiale</h3>
+          <p>50+ pays desservis</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Paiement sécurisé</h3>
+          <p>Via WhatsApp</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></div>
+          <h3>Fait main</h3>
+          <p>Pièces uniques</p>
+        </div>
+        <div class="benefit">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2 4 4 0 017 2c0 5.5-7 10-7 10z"/></svg></div>
+          <h3>Éthique</h3>
+          <p>Artisans valorisés</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOUVEAUTÉS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <small>Nouveautés</small>
+        <h2>Dernières <em>créations</em></h2>
+      </div>
+      <div id="products-grid" class="new-grid"></div>
+      <p style="text-align:center; margin-top:40px;">
+        <a class="btn ghost" href="boutique.html">Voir toute la boutique</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- QUI SOMMES-NOUS -->
+  <section class="section" style="background:var(--grey);">
+    <div class="wrap">
+      <div class="about">
+        <div class="img">
+          <img src="https://wamrraarelxsmiksoqhe.supabase.co/storage/v1/object/public/products/costume-mandarin/WhatsApp%20Image%202026-09-22%20at%2019.41.36.jpeg" alt="Atelier Bakrine &amp; Co">
+        </div>
+        <div class="txt">
+          <small style="letter-spacing:.3em;text-transform:uppercase;color:var(--acc);font-size:.75rem;">Qui sommes-nous</small>
+          <h2>Un voyage entre <em>tradition</em> et <em>modernité</em></h2>
+          <p>Tout a commencé par une passion : celle des tissus vibrants, des motifs porteurs de sens, et du savoir-faire transmis de génération en génération.</p>
+          <p>Bakrine &amp; Co est née à Dakar, de l'envie de proposer des costumes et des tenues africaines qui se portent au quotidien, sans renier leur héritage.</p>
+          <a class="btn ghost" href="a-propos.html" style="margin-top:8px;">Notre histoire</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section class="section expertise">
+    <div class="wrap">
+      <div class="section-head">
+        <small>Expertise</small>
+        <h2>L'exigence du <em>travail bien fait</em></h2>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Broderie main</h3>
+          <p>Chaque motif est brodé à la main par nos artisans, selon des techniques transmises de génération en génération.</p>
+        </div>
+        <div class="card">
+          <h3>Tissus sélectionnés</h3>
+          <p>Wax, bazin, bogolan, lin — nous choisissons des tissus durables, agréables à porter et porteurs d'histoire.</p>
+        </div>
+        <div class="card">
+          <h3>Coupes modernes</h3>
+          <p>Des silhouettes actuelles, pensées pour le bureau, les cérémonies et le quotidien. Pas de folklorique.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFRES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <small>Offres</small>
+        <h2>Choisissez votre <em>formule</em></h2>
+      </div>
+      <div class="offers">
+        <div class="offer">
+          <h3>Prêt-à-porter</h3>
+          <p>Pièces disponibles en tailles standard, expédiées sous 48 h. Idéal pour découvrir la maison.</p>
+          <div class="price">À partir de 45 000 FCFA</div>
+        </div>
+        <div class="offer main">
+          <h3>Sur-mesure</h3>
+          <p>Prenez vos mesures avec nous, choisissez votre tissu et vos finitions. Une pièce unique, à votre image.</p>
+          <div class="price">À partir de 95 000 FCFA</div>
+        </div>
+        <div class="offer">
+          <h3>Cérémonie</h3>
+          <p>Pour les grands jours : costume complet, broderies personnalisées, délai 3 à 4 semaines.</p>
+          <div class="price">Sur devis</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section class="contact-cta">
+    <h2>Une question ? <em>Nous sommes là.</em></h2>
+    <p>Conseil taille, commande spéciale, suivi de livraison — nous répondons sous 24 h.</p>
+    <a class="btn" href="contact.html">Nous contacter</a>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <a class="footer-logo" href="index.html">Bakrine &amp; Co</a>
+      <p>Costumes et tenues africaines haut de gamme, faits main à Dakar.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Boutique</h4>
+      <ul>
+        <li><a href="boutique.html">Toutes les créations</a></li>
+        <li><a href="boutique.html?category=costume-classique">Costumes</a></li>
+        <li><a href="boutique.html?category=chemise-luxe">Chemises</a></li>
+        <li><a href="boutique.html?category=tenue-africaine">Tenues africaines</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Maison</h4>
+      <ul>
+        <li><a href="a-propos.html">Qui sommes-nous</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cgv.html">CGV</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:contact@bakrineco.shop">contact@bakrineco.shop</a></li>
+        <li><a href="https://wa.me/221767767702" target="_blank" rel="noopener">+221 76 776 77 02</a></li>
+        <li>Dakar, Sénégal</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © <span id="y"></span> Bakrine &amp; Co — Tous droits réservés.
+  </div>
+</footer>
+
+<script type="module">
+  import { products, collections, loadData } from './assets/js/products.js';
+
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  try {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const count = cart.reduce((s, i) => s + (i.qty || 1), 0);
+    document.getElementById('cartCount').textContent = count;
+  } catch (e) {}
+
+  // --- CARROUSEL ---
+  let currentSlideIndex = 0;
+  const slides = document.querySelectorAll('.hero-slide');
+  let slideTimer;
+
+  window.changeSlide = function(direction) {
+    if (slides.length === 0) return;
+    slides[currentSlideIndex].classList.remove('active');
+    currentSlideIndex = (currentSlideIndex + direction + slides.length) % slides.length;
+    slides[currentSlideIndex].classList.add('active');
+    resetTimer();
+  };
+
+  function startTimer() {
+    slideTimer = setInterval(() => { window.changeSlide(1); }, 6000);
+  }
+  function resetTimer() {
+    clearInterval(slideTimer);
+    startTimer();
+  }
+  if (slides.length > 0) startTimer();
+
+  // --- MENU MOBILE ---
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+      const isOpen = mainNav.classList.contains('open');
+      menuToggle.innerHTML = isOpen 
+        ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>'
+        : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>';
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>';
+      });
+    });
+  }
+
+  // --- SUPABASE ---
+  async function initHome() {
+    await loadData();
+
+    const cGrid = document.getElementById('collections-grid');
+    if (cGrid) {
+      cGrid.innerHTML = collections.slice(0, 4).map(c => `
+        <a class="collection-card" href="boutique.html?category=${encodeURIComponent(c.slug)}">
+          <img src="${c.image_url || ''}" alt="${c.name_fr}">
+          <div class="overlay"></div>
+          <div class="txt">
+            <h3>${c.name_fr}</h3>
+            <small>Découvrir</small>
+          </div>
+        </a>
+      `).join('');
     }
 
-    initHome()
-  </script>
-    <!-- SCRIPT POUR LES ANIMATIONS AU SCROLL -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // On attend un peu que la page charge
-      setTimeout(() => {
-        // 1. On sélectionne toutes les sections et les cartes
-        const elements = document.querySelectorAll('section, .group');
-        
-        // 2. On les rend invisibles au départ
-        elements.forEach(el => {
-          el.style.opacity = '0';
-          el.style.transform = 'translateY(20px)';
-          el.style.transition = 'opacity 1s ease-out, transform 1s ease-out';
-        });
+    const pGrid = document.getElementById('products-grid');
+    if (pGrid) {
+      pGrid.innerHTML = products.slice(0, 4).map(p => `
+        <a class="new-card" href="produit.html?slug=${encodeURIComponent(p.slug)}">
+          <div class="img">
+            <img src="${p.product_images?.[0]?.url || ''}" alt="${p.name_fr}" loading="lazy">
+            <span class="price">${new Intl.NumberFormat('fr-FR').format(p.price_xof)} FCFA</span>
+          </div>
+          <div class="meta">
+            <small>${p.fabric || p.category || ''}</small>
+            <h3>${p.name_fr}</h3>
+          </div>
+        </a>
+      `).join('');
+    }
+  }
+  initHome();
+</script>
 
-        // 3. On crée l'observateur (qui regarde si l'élément est à l'écran)
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              // Si l'élément est visible, on l'affiche
-              entry.target.style.opacity = '1';
-              entry.target.style.transform = 'translateY(0)';
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.1 });
-
-        // 4. On dit à l'observateur de surveiller chaque élément
-        elements.forEach(el => observer.observe(el));
-      }, 100);
-    });
-  </script>
-  <script type="module" src="assets/js/animations.js"></script>
 </body>
 </html>
