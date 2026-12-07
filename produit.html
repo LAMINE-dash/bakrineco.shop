@@ -2,203 +2,362 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Produit — Bakrine & Co</title>
-  
-  <!-- PLUS DE BALISE CSP ICI, POUR ÉVITER LES BLOCAGES -->
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Produit — Bakrine &amp; Co</title>
+  <meta name="description" content="Découvrez nos pièces uniques, faites main à Dakar.">
+  <link rel="canonical" href="https://bakrineco.shop/produit.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/input.css">
   <style>
-    body { font-family: 'Poppins', sans-serif; }
-    h1, h2, h3, .font-serif { font-family: 'Cormorant Garamond', serif !important; }
+    .product-wrap {
+      max-width: var(--maxw); margin: 0 auto;
+      padding: 40px 24px 80px;
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px;
+    }
+    @media (max-width: 900px) {
+      .product-wrap { grid-template-columns: 1fr; gap: 32px; padding-top: 24px; }
+    }
+
+    /* Galerie */
+    .gallery { display: flex; flex-direction: column; gap: 12px; }
+    .gallery .main {
+      aspect-ratio: 3 / 4; overflow: hidden; background: var(--grey);
+    }
+    .gallery .main img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery .thumbs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
+    }
+    .gallery .thumbs button {
+      flex: 0 0 72px; height: 90px; padding: 0; border: 1px solid var(--line);
+      background: var(--grey); cursor: pointer; overflow: hidden;
+    }
+    .gallery .thumbs button.active { border-color: var(--ink); }
+    .gallery .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Infos */
+    .info { padding-top: 8px; }
+    .breadcrumb {
+      font-size: .8rem; color: var(--mut); margin-bottom: 20px;
+      letter-spacing: .05em;
+    }
+    .breadcrumb a { color: var(--mut); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--ink); }
+    .info .fabric {
+      font-size: .75rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--acc); margin-bottom: 8px;
+    }
+    .info h1 {
+      font-family: var(--font-serif); font-weight: 400;
+      font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+      line-height: 1.15; margin-bottom: 16px;
+    }
+    .info .price {
+      font-size: 1.4rem; font-weight: 500; color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .info .price-eur { font-size: .85rem; color: var(--mut); margin-bottom: 24px; }
+    .info .desc {
+      color: var(--mut); font-size: 1rem; line-height: 1.7;
+      margin-bottom: 28px; max-width: 52ch;
+    }
+
+    .field { margin-bottom: 24px; }
+    .field label {
+      display: block; font-size: .8rem; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--mut); margin-bottom: 10px;
+    }
+    .sizes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .size-btn {
+      min-width: 48px; padding: 10px 14px;
+      border: 1px solid var(--line); background: #fff;
+      font: inherit; font-size: .95rem; cursor: pointer;
+      transition: border-color .2s, background .2s, color .2s;
+    }
+    .size-btn:hover { border-color: var(--ink); }
+    .size-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .actions { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+    .actions .btn { width: 100%; text-align: center; }
+    .wa-btn {
+      display: block; text-align: center; text-decoration: none;
+      padding: 14px 28px; font-weight: 500;
+      background: #25D366; color: #fff; border: 1px solid #25D366;
+      transition: background .2s;
+    }
+    .wa-btn:hover { background: #1faa52; border-color: #1faa52; }
+
+    .meta { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 20px; }
+    .meta p { font-size: .9rem; color: var(--mut); margin: 0 0 6px; }
+
+    .notfound { text-align: center; padding: 100px 24px; }
+    .notfound h1 { font-family: var(--font-serif); font-size: 2.4rem; margin-bottom: 12px; }
   </style>
 </head>
-<body class="bg-cream text-ink font-sans">
+<body>
 
-  <div id="header"></div>
-
-  <main class="max-w-7xl mx-auto px-6 py-16 min-h-[60vh]" id="productContent">
-    <div class="flex justify-center items-center h-full">
-      <p class="text-ink/50">Chargement du produit...</p>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="Bakrine & Co" style="height: 48px; width: auto; display: block;">
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="boutique.html" aria-current="page">Boutique</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="actions">
+      <button class="cart-link" type="button" id="openCart" aria-label="Ouvrir le panier">
+        Panier <span class="cart-count" id="cartCount">0</span>
+      </button>
     </div>
-  </main>
+  </div>
+</header>
+<main id="app">
+  <div class="notfound"><p>Chargement…</p></div>
+</main>
 
-  <div id="footer"></div>
-
-  <!-- DRAWER PANIER -->
-  <div id="cartOverlay" class="hidden fixed inset-0 bg-ink/50 backdrop-blur-sm z-[60]" onclick="document.getElementById('cartDrawer').classList.add('translate-x-full'); this.classList.add('hidden'); document.body.style.overflow='';"></div>
-  <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-cream shadow-2xl z-[70] flex flex-col transition-transform duration-500 translate-x-full">
-    <div class="flex items-center justify-between px-6 py-5 border-b border-ink/10">
-      <h2 class="font-serif text-2xl text-forest">Panier <span id="cartDrawerCount" class="text-terracotta">(0)</span></h2>
-      <button onclick="document.getElementById('cartDrawer').classList.add('translate-x-full'); document.getElementById('cartOverlay').classList.add('hidden'); document.body.style.overflow='';" class="p-2 hover:text-terracotta">✕</button>
-    </div>
-    <div id="cartContent" class="flex-1 overflow-y-auto px-6 py-4"></div>
-    <div class="border-t border-ink/10 px-6 py-5 bg-cream">
-      <div class="flex items-center justify-between mb-4">
-        <span class="text-ink/60">Total</span>
-        <div class="text-right">
-          <p id="cartTotalXof" class="font-serif text-2xl text-forest">0 FCFA</p>
-          <p id="cartTotalEur" class="text-xs text-ink/50">≈ 0.00 €</p>
-        </div>
+<!-- Drawer panier (identique à boutique.html) -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Panier">
+  <div class="head">
+    <h2>Panier <span id="drawerCount" style="color:var(--acc)">(0)</span></h2>
+    <button type="button" id="closeCart" aria-label="Fermer le panier">✕</button>
+  </div>
+  <div class="body" id="cartBody"></div>
+  <div class="foot">
+    <div class="cart-total">
+      <span class="label">Total</span>
+      <div>
+        <span class="amount" id="cartTotalXof">0 FCFA</span>
+        <span class="eur" id="cartTotalEur">≈ 0,00 €</span>
       </div>
-      <a href="commander.html" class="block w-full text-center bg-terracotta hover:bg-terracotta-dark text-white px-6 py-4 rounded-full font-medium">Passer commande</a>
     </div>
-  </aside>
+    <a href="commander.html" class="btn dk btn-block">Passer commande</a>
+  </div>
+</aside>
 
-  <!-- SCRIPT -->
-  <script type="module">
-    import { renderHeader, renderFooter } from './assets/js/layout.js'
-    import { products, loadData } from './assets/js/products.js'
-    import { addToCart, updateCartBadge, renderCartDrawer, openCart } from './assets/js/cart.js'
+<footer class="site-footer">
+  © <span id="y"></span> Bakrine &amp; Co — Dakar, Sénégal
+</footer>
 
-    renderHeader()
-    renderFooter()
+<!-- Styles drawer (si pas déjà dans theme.css) -->
+<style>
+  .cart-overlay { position: fixed; inset: 0; background: rgba(17,17,17,.5); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .cart-overlay.open { opacity: 1; pointer-events: auto; }
+  .cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 420px; background: #fff; z-index: 70; display: flex; flex-direction: column; transform: translateX(100%); transition: transform .35s ease; box-shadow: -10px 0 30px rgba(0,0,0,.08); }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-drawer .head { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+  .cart-drawer .head h2 { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 500; }
+  .cart-drawer .head button { background: none; border: 0; font-size: 1.4rem; cursor: pointer; color: var(--mut); padding: 4px; }
+  .cart-drawer .body { flex: 1; overflow-y: auto; padding: 16px 24px; }
+  .cart-drawer .foot { padding: 20px 24px; border-top: 1px solid var(--line); }
+  .cart-line { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .cart-line:last-child { border-bottom: 0; }
+  .cart-line img { width: 60px; height: 76px; object-fit: cover; background: var(--grey); }
+  .cart-line .info { flex: 1; }
+  .cart-line .info p { margin: 0 0 4px; font-size: .95rem; color: var(--ink); }
+  .cart-line .info small { color: var(--mut); font-size: .8rem; }
+  .cart-line .price { color: var(--acc); font-weight: 500; font-size: .9rem; margin-top: 4px; }
+  .cart-line .qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .cart-line .qty button { width: 24px; height: 24px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: .9rem; }
+  .cart-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+  .cart-total .label { color: var(--mut); font-size: .9rem; }
+  .cart-total .amount { font-family: var(--font-serif); font-size: 1.6rem; }
+  .cart-total .eur { color: var(--mut); font-size: .8rem; display: block; text-align: right; }
+  .btn-block { display: block; width: 100%; text-align: center; }
+</style>
 
-    let currentProduct = null
-    let selectedSize = null
+<script type="module">
+  import { products, loadData } from './assets/js/products.js';
 
-    async function initProduct() {
-      // 1. Récupérer le slug (via URL ou localStorage)
-      const urlParams = new URLSearchParams(window.location.search)
-      let slug = urlParams.get('slug') || localStorage.getItem('current-slug')
+  document.getElementById('y').textContent = new Date().getFullYear();
 
-      if (!slug) {
-        document.getElementById('productContent').innerHTML = '<p class="text-center py-20 text-red-500">Erreur : Aucun produit demandé.</p>'
-        return
-      }
+  // ---------- Panier ----------
+  const CART_KEY = 'cart';
+  const getCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } };
+  const saveCart = (cart) => { localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCounts(); };
+  const fmtXof = (n) => new Intl.NumberFormat('fr-FR').format(n) + ' FCFA';
+  const fmtEur = (n) => '≈ ' + Number(n || 0).toFixed(2).replace('.', ',') + ' €';
 
-      // 2. Charger les données
-      if (products.length === 0) await loadData()
-
-      // 3. Trouver le produit
-      currentProduct = products.find(p => p.slug === slug)
-
-      if (!currentProduct) {
-        document.getElementById('productContent').innerHTML = '<p class="text-center py-20 text-red-500">Produit introuvable.</p>'
-        return
-      }
-
-      // 4. Afficher
-      renderProduct()
-      updateCartBadge()
-      renderCartDrawer()
-    }
-
-    function renderProduct() {
-      const container = document.getElementById('productContent')
-      document.title = `${currentProduct.name_fr} — Bakrine & Co`
-
-      const images = currentProduct.product_images?.sort((a, b) => a.position - b.position) || []
-      const mainImage = images[0]?.url || 'assets/images/placeholder.jpg'
-      const thumbnails = images.slice(1)
-      const sizes = currentProduct.product_variants?.map(v => v.size) || []
-
-      container.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-          
-          <!-- GALERIE -->
-          <div class="space-y-6">
-            <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-gold/10">
-              <img id="mainProductImage" src="${mainImage}" alt="${currentProduct.name_fr}" class="w-full h-full object-cover transition-opacity duration-300">
-            </div>
-            <div class="grid grid-cols-3 gap-4">
-              ${thumbnails.map((img, i) => `
-                <button onclick="changeImage('${img.url}', this)" class="aspect-square rounded-lg overflow-hidden bg-gold/10 border-2 border-transparent hover:border-terracotta transition-colors">
-                  <img src="${img.url}" class="w-full h-full object-cover">
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- INFOS -->
-          <div class="space-y-8 lg:sticky lg:top-28 self-start">
-            <div>
-              <span class="text-xs tracking-[0.3em] text-terracotta uppercase">${currentProduct.fabric || currentProduct.category}</span>
-              <h1 class="mt-3 text-4xl md:text-5xl text-forest leading-tight">${currentProduct.name_fr}</h1>
-              <div class="mt-4 space-y-1">
-                <p class="text-3xl text-terracotta">${new Intl.NumberFormat('fr-FR').format(currentProduct.price_xof)} FCFA</p>
-                <p class="text-sm text-ink/50">≈ ${currentProduct.price_eur} €</p>
-              </div>
-            </div>
-
-            <div class="w-16 h-px bg-gold"></div>
-            <p class="text-ink/70 leading-relaxed">${currentProduct.description_fr || 'Aucune description.'}</p>
-
-            <div>
-              <p class="text-sm font-medium uppercase tracking-widest mb-3">Taille</p>
-              <div class="flex flex-wrap gap-2" id="sizesContainer">
-                ${sizes.length > 0 ? sizes.map(s => `
-                  <button onclick="selectSize('${s}', this)" class="size-btn min-w-14 px-4 py-3 text-sm rounded-lg border border-ink/15 hover:border-ink/40 transition-all">${s}</button>
-                `).join('') : '<p class="text-sm text-ink/50">Aucune taille disponible.</p>'}
-              </div>
-            </div>
-
-            <button id="addBtn" onclick="addToCartAction()" class="w-full py-5 rounded-full bg-ink/10 text-ink/40 font-medium cursor-not-allowed transition-all" disabled>
-              Ajouter au panier
-            </button>
+  function updateCounts() {
+    const cart = getCart();
+    const count = cart.reduce((s, i) => s + (i.qty || 1), 0);
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('drawerCount').textContent = `(${count})`;
+    renderDrawer();
+  }
+  function renderDrawer() {
+    const cart = getCart();
+    const body = document.getElementById('cartBody');
+    const totalXof = cart.reduce((s, i) => s + (i.priceXof || 0) * (i.qty || 1), 0);
+    const totalEur = cart.reduce((s, i) => s + (i.priceEur || 0) * (i.qty || 1), 0);
+    document.getElementById('cartTotalXof').textContent = fmtXof(totalXof);
+    document.getElementById('cartTotalEur').textContent = fmtEur(totalEur);
+    if (!cart.length) { body.innerHTML = `<p style="text-align:center;color:var(--mut);padding:32px 0;">Votre panier est vide.</p>`; return; }
+    body.innerHTML = cart.map((item, idx) => `
+      <div class="cart-line">
+        <img src="${item.image || ''}" alt="">
+        <div class="info">
+          <p>${item.name || 'Article'}</p>
+          <small>Taille ${item.size || '-'}</small>
+          <div class="price">${fmtXof((item.priceXof || 0) * (item.qty || 1))}</div>
+          <div class="qty">
+            <button type="button" data-idx="${idx}" data-delta="-1">−</button>
+            <span>${item.qty || 1}</span>
+            <button type="button" data-idx="${idx}" data-delta="1">+</button>
           </div>
         </div>
-      `
+      </div>`).join('');
+    body.querySelectorAll('button[data-delta]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.idx);
+        const delta = Number(btn.dataset.delta);
+        const cart = getCart();
+        cart[idx].qty = Math.max(1, (cart[idx].qty || 1) + delta);
+        saveCart(cart);
+      });
+    });
+  }
+  const openCart = () => {
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+  const closeCart = () => {
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  };
+  document.getElementById('openCart').addEventListener('click', openCart);
+  document.getElementById('closeCart').addEventListener('click', closeCart);
+  document.getElementById('cartOverlay').addEventListener('click', closeCart);
+
+  // ---------- Fiche produit ----------
+  function getSlug() {
+    const p = new URLSearchParams(window.location.search);
+    return p.get('slug') || '';
+  }
+
+  function renderNotFound() {
+    document.getElementById('app').innerHTML = `
+      <div class="notfound">
+        <h1>Produit introuvable</h1>
+        <p style="color:var(--mut); margin-bottom:24px;">Ce produit n'existe pas ou n'est plus disponible.</p>
+        <a class="btn dk" href="boutique.html">Retour à la boutique</a>
+      </div>`;
+  }
+
+  function renderProduct(p) {
+    const images = (p.product_images || []).map(i => i.url).filter(Boolean);
+    const main = images[0] || 'assets/images/placeholder.jpg';
+    const sizes = p.sizes || p.variants || ['S', 'M', 'L', 'XL'];
+    const desc = p.description_fr || 'Pièce unique, faite main dans nos ateliers partenaires à Dakar. Tissu sélectionné pour sa qualité et sa durabilité.';
+
+    document.title = `${p.name_fr} — Bakrine & Co`;
+
+    document.getElementById('app').innerHTML = `
+      <div class="product-wrap">
+        <div class="gallery">
+          <div class="main"><img id="mainImg" src="${main}" alt="${p.name_fr}"></div>
+          ${images.length > 1 ? `
+            <div class="thumbs">
+              ${images.map((u, i) => `
+                <button type="button" data-img="${u}" class="${i === 0 ? 'active' : ''}">
+                  <img src="${u}" alt="">
+                </button>`).join('')}
+            </div>` : ''}
+        </div>
+
+        <div class="info">
+          <div class="breadcrumb"><a href="boutique.html">Boutique</a> / ${p.name_fr}</div>
+          <div class="fabric">${p.fabric || p.category || ''}</div>
+          <h1>${p.name_fr}</h1>
+          <div class="price">${fmtXof(p.price_xof)}</div>
+          <div class="price-eur">${fmtEur(p.price_eur)}</div>
+          <p class="desc">${desc}</p>
+
+          <div class="field">
+            <label>Taille</label>
+            <div class="sizes" id="sizes">
+              ${sizes.map((s, i) => `<button type="button" class="size-btn ${i === 0 ? 'active' : ''}" data-size="${s}">${s}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn dk" id="addToCart">Ajouter au panier</button>
+            <a class="wa-btn" id="waOrder" href="#" target="_blank" rel="noopener">Commander sur WhatsApp</a>
+          </div>
+
+          <div class="meta">
+            <p>Livraison offerte dans le monde entier.</p>
+            <p>Retours acceptés sous 7 jours (produit non porté, étiquettes intactes).</p>
+          </div>
+        </div>
+      </div>`;
+
+    // Galerie : miniatures
+    document.querySelectorAll('.thumbs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('mainImg').src = btn.dataset.img;
+        document.querySelectorAll('.thumbs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Tailles
+    let selectedSize = sizes[0];
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedSize = btn.dataset.size;
+        updateWaLink();
+      });
+    });
+
+    // Ajout panier
+    document.getElementById('addToCart').addEventListener('click', () => {
+      const cart = getCart();
+      const existing = cart.find(i => i.slug === p.slug && i.size === selectedSize);
+      if (existing) {
+        existing.qty = (existing.qty || 1) + 1;
+      } else {
+        cart.push({
+          slug: p.slug,
+          name: p.name_fr,
+          priceXof: p.price_xof,
+          priceEur: p.price_eur || 0,
+          image: main,
+          size: selectedSize,
+          qty: 1
+        });
+      }
+      saveCart(cart);
+      openCart();
+    });
+
+    // Lien WhatsApp
+    function updateWaLink() {
+      const msg = `Bonjour Bakrine & Co,%0A%0AJe souhaite commander :%0A- ${encodeURIComponent(p.name_fr)}%0A- Taille : ${encodeURIComponent(selectedSize)}%0A- Prix : ${encodeURIComponent(fmtXof(p.price_xof))}%0A%0AMerci de me confirmer la disponibilité.`;
+      document.getElementById('waOrder').href = `https://wa.me/221767767702?text=${msg}`;
     }
+    updateWaLink();
+  }
 
-    // --- FONCTIONS GLOBALES ---
-    window.changeImage = (url, btn) => {
-      const mainImg = document.getElementById('mainProductImage')
-      mainImg.style.opacity = '0'
-      setTimeout(() => {
-        mainImg.src = url
-        mainImg.style.opacity = '1'
-      }, 200)
+  async function init() {
+    updateCounts();
+    const slug = getSlug();
+    if (!slug) { renderNotFound(); return; }
+    await loadData();
+    const p = products.find(x => x.slug === slug);
+    if (!p) { renderNotFound(); return; }
+    renderProduct(p);
+  }
+  init();
+</script>
 
-      document.querySelectorAll('#productContent .grid-cols-3 button').forEach(b => {
-        b.classList.remove('border-terracotta')
-        b.classList.add('border-transparent')
-      })
-      btn.classList.remove('border-transparent')
-      btn.classList.add('border-terracotta')
-    }
-
-    window.selectSize = (size, btn) => {
-      selectedSize = size
-      document.querySelectorAll('.size-btn').forEach(b => {
-        b.classList.remove('bg-terracotta', 'text-white', 'border-terracotta')
-        b.classList.add('border-ink/15')
-      })
-      btn.classList.add('bg-terracotta', 'text-white', 'border-terracotta')
-      btn.classList.remove('border-ink/15')
-
-      const addBtn = document.getElementById('addBtn')
-      addBtn.disabled = false
-      addBtn.classList.remove('bg-ink/10', 'text-ink/40', 'cursor-not-allowed')
-      addBtn.classList.add('bg-terracotta', 'hover:bg-terracotta-dark', 'text-white', 'shadow-lg')
-    }
-
-    window.addToCartAction = () => {
-      if (!selectedSize || !currentProduct) return
-      
-      const variant = currentProduct.product_variants.find(v => v.size === selectedSize)
-      if (!variant) return
-
-      addToCart({
-        productId: currentProduct.id,
-        variantId: variant.id,
-        slug: currentProduct.slug,
-        name: currentProduct.name_fr,
-        priceXof: currentProduct.price_xof,
-        priceEur: currentProduct.price_eur,
-        image: currentProduct.product_images?.[0]?.url,
-        size: selectedSize,
-        qty: 1
-      })
-
-      openCart()
-    }
-
-    initProduct()
-  </script>
 </body>
 </html>
