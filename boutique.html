@@ -2,151 +2,336 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Boutique — Bakrine & Co</title>
-  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Boutique — Bakrine &amp; Co</title>
+  <meta name="description" content="Découvrez nos costumes, chemises et tenues africaines haut de gamme, faits main à Dakar.">
+  <link rel="canonical" href="https://bakrineco.shop/boutique.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/input.css">
   <style>
-    body { font-family: 'Poppins', sans-serif; }
-    h1, h2, h3, .font-serif { font-family: 'Cormorant Garamond', serif !important; }
+    /* Styles spécifiques boutique */
+    .shop-head { text-align: center; padding: 64px 24px 32px; }
+    .shop-head small { display: block; letter-spacing: .3em; text-transform: uppercase; color: var(--acc); font-size: .75rem; }
+    .shop-head h1 { font-family: var(--font-serif); font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 400; margin-top: 16px; }
+    .shop-head h1 em { font-style: italic; color: var(--acc); }
+
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 auto 48px; max-width: 900px; padding: 0 24px; }
+    .filter-btn {
+      background: none; border: 1px solid var(--line);
+      padding: 8px 18px; font: inherit; font-size: .85rem;
+      text-transform: uppercase; letter-spacing: .08em;
+      color: var(--mut); cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .product-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 32px 24px;
+      max-width: var(--maxw); margin: 0 auto; padding: 0 24px 80px;
+    }
+    @media (max-width: 1100px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 800px)  { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px)  { .product-grid { grid-template-columns: 1fr; } }
+
+    .product-card { text-decoration: none; color: inherit; display: block; }
+    .product-card .img-wrap {
+      position: relative; aspect-ratio: 3 / 4; overflow: hidden;
+      background: var(--grey);
+    }
+    .product-card .img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .6s ease;
+    }
+    .product-card:hover .img-wrap img { transform: scale(1.04); }
+    .product-card .price {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(255,255,255,.92);
+      padding: 4px 8px; font-size: .75rem; font-weight: 500;
+      letter-spacing: .05em; color: var(--ink);
+    }
+    .product-card .meta { padding: 16px 4px 0; text-align: center; }
+    .product-card .fabric {
+      font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--acc); margin-bottom: 6px;
+    }
+    .product-card .name {
+      font-family: var(--font-serif); font-size: 1.15rem;
+      color: var(--ink); line-height: 1.25;
+    }
+    .product-card:hover .name { color: var(--acc); }
+    .empty { text-align: center; padding: 80px 24px; color: var(--mut); }
+
+    /* Drawer panier */
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(17,17,17,.5);
+      z-index: 60; opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: auto; }
+    .cart-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: 100%; max-width: 420px;
+      background: #fff; z-index: 70;
+      display: flex; flex-direction: column;
+      transform: translateX(100%); transition: transform .35s ease;
+      box-shadow: -10px 0 30px rgba(0,0,0,.08);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-drawer .head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px; border-bottom: 1px solid var(--line);
+    }
+    .cart-drawer .head h2 { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 500; }
+    .cart-drawer .head button {
+      background: none; border: 0; font-size: 1.4rem; cursor: pointer;
+      color: var(--mut); padding: 4px;
+    }
+    .cart-drawer .body { flex: 1; overflow-y: auto; padding: 16px 24px; }
+    .cart-drawer .foot { padding: 20px 24px; border-top: 1px solid var(--line); }
+    .cart-line { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .cart-line:last-child { border-bottom: 0; }
+    .cart-line img { width: 60px; height: 76px; object-fit: cover; background: var(--grey); }
+    .cart-line .info { flex: 1; }
+    .cart-line .info p { margin: 0 0 4px; font-size: .95rem; color: var(--ink); }
+    .cart-line .info small { color: var(--mut); font-size: .8rem; }
+    .cart-line .price { color: var(--acc); font-weight: 500; font-size: .9rem; margin-top: 4px; }
+    .cart-line .qty { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .cart-line .qty button {
+      width: 24px; height: 24px; border: 1px solid var(--line);
+      background: #fff; cursor: pointer; font-size: .9rem;
+    }
+    .cart-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+    .cart-total .label { color: var(--mut); font-size: .9rem; }
+    .cart-total .amount { font-family: var(--font-serif); font-size: 1.6rem; }
+    .cart-total .eur { color: var(--mut); font-size: .8rem; display: block; text-align: right; }
+    .btn-block { display: block; width: 100%; text-align: center; }
   </style>
 </head>
-<body class="bg-cream text-ink overflow-x-hidden">
+<body>
 
-  <div id="header"></div>
-
-  <main class="max-w-[1400px] mx-auto px-6 py-20 min-h-[60vh] bg-[#F9F6F0]">
-    <header class="text-center mb-20 reveal">
-      <span class="text-xs tracking-[0.4em] text-terracotta uppercase">Boutique</span>
-      <h1 class="mt-4 text-6xl md:text-8xl text-forest font-light">Nos <em class="italic text-terracotta">créations</em></h1>
-    </header>
-
-    <div id="filters" class="flex flex-wrap justify-center gap-3 mb-16"></div>
-    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12"></div>
-  </main>
-
-  <div id="footer"></div>
-
-  <!-- DRAWER PANIER -->
-  <div id="cartOverlay" class="hidden fixed inset-0 bg-ink/50 backdrop-blur-sm z-[60]" onclick="document.getElementById('cartDrawer').classList.add('translate-x-full'); this.classList.add('hidden'); document.body.style.overflow='';"></div>
-  <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-cream shadow-2xl z-[70] flex flex-col transition-transform duration-500 translate-x-full">
-    <div class="flex items-center justify-between px-6 py-5 border-b border-ink/10">
-      <h2 class="text-2xl text-forest">Panier <span id="cartDrawerCount" class="text-terracotta">(0)</span></h2>
-      <button onclick="document.getElementById('cartDrawer').classList.add('translate-x-full'); document.getElementById('cartOverlay').classList.add('hidden'); document.body.style.overflow='';" class="p-2 hover:text-terracotta">✕</button>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="Bakrine & Co">
+    </a>
+    
+    <nav aria-label="Navigation principale" id="mainNav">
+      <a href="index.html">Accueil</a>
+      <a href="boutique.html" aria-current="page">Boutique</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    
+    <div class="actions">
+      <!-- NOUVEAU BOUTON MENU MOBILE -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+      </button>
+      
+      <button class="cart-link" type="button" id="openCart" aria-label="Ouvrir le panier">
+        Panier <span class="cart-count" id="cartCount">0</span>
+      </button>
     </div>
-    <div id="cartContent" class="flex-1 overflow-y-auto px-6 py-4"></div>
-    <div class="border-t border-ink/10 px-6 py-5 bg-cream">
-      <div class="flex items-center justify-between mb-4">
-        <span class="text-ink/60">Total</span>
-        <div class="text-right">
-          <p id="cartTotalXof" class="text-2xl text-forest">0 FCFA</p>
-          <p id="cartTotalEur" class="text-xs text-ink/50">≈ 0.00 €</p>
+  </div>
+</header>
+
+<main>
+  <div class="shop-head">
+    <small>Boutique</small>
+    <h1>Nos <em>créations</em></h1>
+  </div>
+
+  <div id="filters" class="filters"></div>
+  <div id="productsGrid" class="product-grid"></div>
+</main>
+
+<!-- Drawer panier -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Panier">
+  <div class="head">
+    <h2>Panier <span id="drawerCount" style="color:var(--acc)">(0)</span></h2>
+    <button type="button" id="closeCart" aria-label="Fermer le panier">✕</button>
+  </div>
+  <div class="body" id="cartBody"></div>
+  <div class="foot">
+    <div class="cart-total">
+      <span class="label">Total</span>
+      <div>
+        <span class="amount" id="cartTotalXof">0 FCFA</span>
+        <span class="eur" id="cartTotalEur">≈ 0,00 €</span>
+      </div>
+    </div>
+    <a href="commander.html" class="btn dk btn-block">Passer commande</a>
+  </div>
+</aside>
+
+<footer class="site-footer">
+  © <span id="y"></span> Bakrine &amp; Co — Dakar, Sénégal
+</footer>
+
+<script type="module">
+  import { products, collections, loadData } from './assets/js/products.js';
+
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // --- GESTION DU MENU MOBILE ---
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+      
+      // Change l'icône (croix quand c'est ouvert)
+      const isOpen = mainNav.classList.contains('open');
+      menuToggle.innerHTML = isOpen 
+        ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>'
+        : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>';
+    });
+
+    // Fermer le menu si on clique sur un lien
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>';
+      });
+    });
+  }
+
+  // ---------- Panier (localStorage, clé "cart") ----------
+  const CART_KEY = 'cart';
+  function getCart() {
+    try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; }
+  }
+  function saveCart(cart) {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateCounts();
+  }
+  function updateCounts() {
+    const cart = getCart();
+    const count = cart.reduce((s, i) => s + (i.qty || 1), 0);
+    document.getElementById('cartCount').textContent = count;
+    document.getElementById('drawerCount').textContent = `(${count})`;
+    renderDrawer();
+  }
+  function fmtXof(n) { return new Intl.NumberFormat('fr-FR').format(n) + ' FCFA'; }
+  function fmtEur(n) { return '≈ ' + n.toFixed(2).replace('.', ',') + ' €'; }
+
+  function renderDrawer() {
+    const cart = getCart();
+    const body = document.getElementById('cartBody');
+    const totalXof = cart.reduce((s, i) => s + (i.priceXof || 0) * (i.qty || 1), 0);
+    const totalEur = cart.reduce((s, i) => s + (i.priceEur || 0) * (i.qty || 1), 0);
+    document.getElementById('cartTotalXof').textContent = fmtXof(totalXof);
+    document.getElementById('cartTotalEur').textContent = fmtEur(totalEur);
+
+    if (cart.length === 0) {
+      body.innerHTML = `<p style="text-align:center; color:var(--mut); padding:32px 0;">Votre panier est vide.</p>`;
+      return;
+    }
+    body.innerHTML = cart.map((item, idx) => `
+      <div class="cart-line">
+        <img src="${item.image || ''}" alt="">
+        <div class="info">
+          <p>${item.name || 'Article'}</p>
+          <small>Taille ${item.size || '-'}</small>
+          <div class="price">${fmtXof((item.priceXof || 0) * (item.qty || 1))}</div>
+          <div class="qty">
+            <button type="button" data-idx="${idx}" data-delta="-1">−</button>
+            <span>${item.qty || 1}</span>
+            <button type="button" data-idx="${idx}" data-delta="1">+</button>
+          </div>
         </div>
       </div>
-      <a href="commander.html" class="block w-full text-center bg-terracotta hover:bg-terracotta-dark text-white px-6 py-4 rounded-full font-medium">Passer commande</a>
-    </div>
-  </aside>
+    `).join('');
 
-  <script type="module">
-    import { renderHeader, renderFooter } from './assets/js/layout.js'
-    import { products, collections, loadData } from './assets/js/products.js'
+    body.querySelectorAll('button[data-delta]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.idx);
+        const delta = Number(btn.dataset.delta);
+        const cart = getCart();
+        cart[idx].qty = Math.max(1, (cart[idx].qty || 1) + delta);
+        if (cart[idx].qty === 0) cart.splice(idx, 1);
+        saveCart(cart);
+      });
+    });
+  }
 
-    renderHeader()
-    renderFooter()
+  function openCart() {
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCart() {
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('openCart').addEventListener('click', openCart);
+  document.getElementById('closeCart').addEventListener('click', closeCart);
+  document.getElementById('cartOverlay').addEventListener('click', closeCart);
 
-    async function initShop() {
-      await loadData()
-      afficherFiltres()
-      filtrerProduits('all')
-      
-      // Animation du header au chargement
-      setTimeout(() => {
-        const header = document.querySelector('.reveal')
-        if (header) {
-          header.style.transition = 'opacity 1s ease-out, transform 1s ease-out'
-          header.classList.remove('opacity-0', 'translate-y-10')
-          header.style.opacity = '1'
-          header.style.transform = 'translateY(0)'
-        }
-      }, 100)
+  // ---------- Filtres + produits ----------
+  async function initShop() {
+    await loadData();
+
+    // Filtres : "Tout" + collections dynamiques
+    const filtersEl = document.getElementById('filters');
+    let html = `<button class="filter-btn active" data-filter="all">Tout</button>`;
+    collections.forEach(c => {
+      html += `<button class="filter-btn" data-filter="${c.slug}">${c.name_fr}</button>`;
+    });
+    filtersEl.innerHTML = html;
+
+    filtersEl.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filtersEl.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProducts(btn.dataset.filter);
+      });
+    });
+
+    renderProducts('all');
+  }
+
+  function renderProducts(filter) {
+    const grid = document.getElementById('productsGrid');
+    let list = products;
+    if (filter !== 'all') {
+      list = products.filter(p =>
+        (p.collection_slug && p.collection_slug === filter) ||
+        (p.category && p.category === filter)
+      );
     }
-
-    function afficherFiltres() {
-      const container = document.getElementById('filters')
-      let html = `<button onclick="window.filtrerProduits('all')" class="filter-btn active px-6 py-2 rounded-full border border-terracotta bg-terracotta text-white text-xs tracking-wider uppercase transition-all">Tout</button>`
-      
-      collections.forEach(c => {
-        html += `<button onclick="window.filtrerProduits('${c.slug}')" class="filter-btn px-6 py-2 rounded-full border border-ink/15 text-ink/60 hover:border-terracotta hover:text-terracotta text-xs tracking-wider uppercase transition-all">${c.name_fr}</button>`
-      })
-      container.innerHTML = html
+    if (!list.length) {
+      grid.innerHTML = `<p class="empty">Aucun produit dans cette catégorie.</p>`;
+      return;
     }
+    grid.innerHTML = list.map(p => {
+      const img = p.product_images?.[0]?.url || 'assets/images/placeholder.jpg';
+      return `
+        <a class="product-card" href="produit.html?slug=${encodeURIComponent(p.slug)}">
+          <div class="img-wrap">
+            <img src="${img}" alt="${p.name_fr}" loading="lazy">
+            <span class="price">${fmtXof(p.price_xof)}</span>
+          </div>
+          <div class="meta">
+            <div class="fabric">${p.fabric || p.category || ''}</div>
+            <div class="name">${p.name_fr}</div>
+          </div>
+        </a>
+      `;
+    }).join('');
+  }
 
-    function filtrerProduits(filtre) {
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.classList.remove('bg-terracotta', 'text-white', 'border-terracotta')
-        btn.classList.add('text-ink/60', 'border-ink/15')
-      })
-      if (event && event.target) {
-        event.target.classList.add('bg-terracotta', 'text-white', 'border-terracotta')
-        event.target.classList.remove('text-ink/60', 'border-ink/15')
-      }
+  initShop();
+  updateCounts();
+</script>
 
-      let produitsAffiches = products
-      if (filtre !== 'all') {
-        produitsAffiches = products.filter(p => {
-          if (filtre === 'costume-classique') return p.category === 'costume'
-          if (filtre === 'chemise-luxe') return p.category === 'chemise'
-          if (filtre === 'blazer') return p.category === 'blazer'
-          if (filtre === 'tenue-africaine') return p.category !== 'costume' && p.category !== 'chemise' && p.category !== 'blazer'
-          return p.category === filtre
-        })
-      }
-
-      const grid = document.getElementById('productsGrid')
-      if (produitsAffiches.length === 0) {
-        grid.innerHTML = `<p class="col-span-full text-center py-20 text-ink/50">Aucun produit dans cette catégorie.</p>`
-        return
-      }
-
-      grid.innerHTML = produitsAffiches.map((p, index) => {
-        const image = p.product_images?.[0]?.url || 'assets/images/placeholder.jpg'
-        // Délai en cascade pour l'animation
-        const delay = index * 100
-        
-        return `
-          <a href="produit.html?slug=${p.slug}" onclick="localStorage.setItem('current-slug', '${p.slug}')" class="group block reveal-item opacity-0 translate-y-10" style="transition-delay: ${delay}ms">
-            <div class="relative aspect-[3/4] overflow-hidden rounded-xl bg-gold/10">
-              <img src="${image}" alt="${p.name_fr}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              <div class="absolute bottom-3 right-3 bg-cream/90 px-2 py-1 text-[10px] font-medium tracking-widest text-forest">
-                ${new Intl.NumberFormat('fr-FR').format(p.price_xof)} FCFA
-              </div>
-            </div>
-            <div class="mt-6 text-center space-y-2">
-              <p class="text-[10px] text-terracotta/80 uppercase tracking-[0.2em]">${p.fabric || p.category}</p>
-              <h3 class="text-xl md:text-2xl text-forest group-hover:text-terracotta transition-colors leading-tight px-2">
-                ${p.name_fr}
-              </h3>
-            </div>
-          </a>
-        `
-      }).join('')
-
-      // Déclencher l'animation d'apparition
-      setTimeout(() => {
-        const items = document.querySelectorAll('.reveal-item')
-        items.forEach(el => {
-          el.style.opacity = '1'
-          el.style.transform = 'translateY(0)'
-        })
-      }, 50)
-    }
-
-    window.filtrerProduits = filtrerProduits
-    initShop()
-  </script>
 </body>
 </html>
